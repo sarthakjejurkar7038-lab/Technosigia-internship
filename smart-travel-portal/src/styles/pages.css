@@ -296,3 +296,33 @@
     font-size: 5rem;
   }
 }
+
+
+/* Destination Details - Day 26 */
+
+.destination-extra {
+  margin-top: 30px;
+}
+
+.destination-extra h2 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.destination-extra p {
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.destination-extra ul {
+  padding-left: 25px;
+  margin-bottom: 20px;
+}
+
+.destination-extra li {
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 6px;
+}

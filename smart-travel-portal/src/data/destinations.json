@@ -1,3 +1,4 @@
+
 [
   {
     "id": 1,
@@ -8,7 +9,15 @@
     "description": "The Pink City, famous for grand forts, palaces and colourful bazaars.",
     "price": 15000,
     "image": "/images/destinations/jaipur.jpg",
-    "color": "linear-gradient(135deg, #e07a5f, #f2cc8f)"
+    "color": "linear-gradient(135deg, #f6a76b, #c85b45)",
+    "attractions": ["Amber Fort", "City Palace", "Hawa Mahal", "Jantar Mantar"],
+    "bestTime": "October to March",
+    "budget": "Rs. 15,000 per person (3 days)",
+    "travelInfo": {
+      "reach": "Jaipur International Airport and Railway Station",
+      "stay": "Hotels and heritage stays",
+      "tip": "Visit Amber Fort early in the morning"
+    }
   },
   {
     "id": 2,
@@ -16,10 +25,18 @@
     "location": "Goa, India",
     "category": "Beach",
     "region": "West India",
-    "description": "Golden beaches, lively nightlife and relaxed seaside charm.",
+    "description": "Beautiful beaches, nightlife, Portuguese architecture and seafood.",
     "price": 18000,
     "image": "/images/destinations/goa.jpg",
-    "color": "linear-gradient(135deg, #0077b6, #90e0ef)"
+    "color": "linear-gradient(135deg, #52c9bd, #087e8b)",
+    "attractions": ["Baga Beach", "Calangute Beach", "Fort Aguada", "Dudhsagar Falls"],
+    "bestTime": "November to February",
+    "budget": "Rs. 18,000 per person (3 days)",
+    "travelInfo": {
+      "reach": "Goa International Airport and Railway Stations",
+      "stay": "Beach resorts, hotels and guest houses",
+      "tip": "Carry sunscreen and explore different beaches"
+    }
   },
   {
     "id": 3,
@@ -27,10 +44,18 @@
     "location": "Kerala, India",
     "category": "Nature",
     "region": "South India",
-    "description": "Peaceful backwaters, houseboats, tea hills and lush green scenery.",
+    "description": "Known for peaceful backwaters, green landscapes, tea gardens and beaches.",
     "price": 22000,
     "image": "/images/destinations/kerala.jpg",
-    "color": "linear-gradient(135deg, #2d6a4f, #95d5b2)"
+    "color": "linear-gradient(135deg, #79c267, #26734d)",
+    "attractions": ["Munnar", "Alleppey Backwaters", "Kochi", "Thekkady"],
+    "bestTime": "September to March",
+    "budget": "Rs. 22,000 per person (4 days)",
+    "travelInfo": {
+      "reach": "Cochin International Airport and major railway stations",
+      "stay": "Houseboats, resorts and hotels",
+      "tip": "Enjoy a backwater houseboat experience"
+    }
   },
   {
     "id": 4,
@@ -38,10 +63,18 @@
     "location": "Himachal Pradesh, India",
     "category": "Mountain",
     "region": "North India",
-    "description": "Snow-capped mountains, adventure sports and cool mountain air.",
+    "description": "A popular mountain destination known for snow, adventure and scenic valleys.",
     "price": 20000,
     "image": "/images/destinations/manali.jpg",
-    "color": "linear-gradient(135deg, #3d5a80, #98c1d9)"
+    "color": "linear-gradient(135deg, #8ab6d6, #3c6485)",
+    "attractions": ["Solang Valley", "Rohtang Pass", "Hadimba Temple", "Old Manali"],
+    "bestTime": "October to June",
+    "budget": "Rs. 20,000 per person (4 days)",
+    "travelInfo": {
+      "reach": "Nearest airport is Bhuntar; buses are available from Delhi",
+      "stay": "Mountain resorts, hotels and homestays",
+      "tip": "Carry warm clothes even during summer"
+    }
   },
   {
     "id": 5,
@@ -49,10 +82,18 @@
     "location": "Uttar Pradesh, India",
     "category": "Heritage",
     "region": "North India",
-    "description": "Home of the Taj Mahal, one of the seven wonders of the world.",
+    "description": "Home to the Taj Mahal and famous Mughal-era monuments.",
     "price": 9000,
     "image": "/images/destinations/agra.jpg",
-    "color": "linear-gradient(135deg, #bc6c25, #fefae0)"
+    "color": "linear-gradient(135deg, #e5b58b, #a66b45)",
+    "attractions": ["Taj Mahal", "Agra Fort", "Mehtab Bagh", "Fatehpur Sikri"],
+    "bestTime": "October to March",
+    "budget": "Rs. 9,000 per person (2 days)",
+    "travelInfo": {
+      "reach": "Agra Railway Station and road connections from Delhi",
+      "stay": "Hotels and budget guest houses",
+      "tip": "Visit the Taj Mahal early in the morning"
+    }
   },
   {
     "id": 6,
@@ -60,10 +101,18 @@
     "location": "Rajasthan, India",
     "category": "Heritage",
     "region": "North India",
-    "description": "The City of Lakes, with royal palaces and beautiful sunsets.",
+    "description": "The City of Lakes, famous for royal palaces, beautiful lakes and culture.",
     "price": 17000,
     "image": "/images/destinations/udaipur.jpg",
-    "color": "linear-gradient(135deg, #7b2cbf, #e0aaff)"
+    "color": "linear-gradient(135deg, #7db9c9, #376b80)",
+    "attractions": ["City Palace", "Lake Pichola", "Jag Mandir", "Fateh Sagar Lake"],
+    "bestTime": "September to March",
+    "budget": "Rs. 17,000 per person (3 days)",
+    "travelInfo": {
+      "reach": "Maharana Pratap Airport and Udaipur Railway Station",
+      "stay": "Lake-view hotels and heritage properties",
+      "tip": "Enjoy a sunset boat ride on Lake Pichola"
+    }
   },
   {
     "id": 7,
@@ -71,10 +120,18 @@
     "location": "Uttar Pradesh, India",
     "category": "Spiritual",
     "region": "North India",
-    "description": "One of the oldest cities in the world, famous for the Ganga aarti.",
+    "description": "One of the oldest living cities, known for temples and the Ganga Ghats.",
     "price": 10000,
     "image": "/images/destinations/varanasi.jpg",
-    "color": "linear-gradient(135deg, #d00000, #ffba08)"
+    "color": "linear-gradient(135deg, #e5a65c, #9c552d)",
+    "attractions": ["Kashi Vishwanath Temple", "Dashashwamedh Ghat", "Assi Ghat", "Sarnath"],
+    "bestTime": "October to March",
+    "budget": "Rs. 10,000 per person (2 days)",
+    "travelInfo": {
+      "reach": "Lal Bahadur Shastri International Airport and Varanasi Railway Station",
+      "stay": "Hotels and guest houses near the ghats",
+      "tip": "Attend the evening Ganga Aarti"
+    }
   },
   {
     "id": 8,
@@ -82,9 +139,17 @@
     "location": "Ladakh, India",
     "category": "Mountain",
     "region": "North India",
-    "description": "High mountain passes, blue lakes and breathtaking landscapes.",
+    "description": "A stunning Himalayan destination known for high-altitude lakes and mountain landscapes.",
     "price": 30000,
-    "image": "/images/destinations/ladakh.jpg",
-    "color": "linear-gradient(135deg, #1d3557, #a8dadc)"
+    "image": "/images/destinations/leh-ladakh.jpg",
+    "color": "linear-gradient(135deg, #c2b5a3, #657b8b)",
+    "attractions": ["Pangong Lake", "Nubra Valley", "Magnetic Hill", "Shanti Stupa"],
+    "bestTime": "May to September",
+    "budget": "Rs. 30,000 per person (5 days)",
+    "travelInfo": {
+      "reach": "Kushok Bakula Rimpochee Airport in Leh",
+      "stay": "Hotels, camps and homestays",
+      "tip": "Allow time to acclimatize to the high altitude"
+    }
   }
 ]
