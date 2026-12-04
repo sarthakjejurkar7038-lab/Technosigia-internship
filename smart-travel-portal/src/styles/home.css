@@ -161,3 +161,67 @@
     padding: 56px 0;
   }
 }
+
+
+/* DAY 30 - HOME PAGE IMPROVEMENTS */
+
+/* Summary and Category Cards */
+.features .feature {
+  text-decoration: none;
+  display: block;
+}
+
+.features .feature:hover {
+  transform: translateY(-5px);
+}
+
+/* Popular Package Cards */
+.card-grid .dest-card {
+  text-decoration: none;
+  position: relative;
+}
+
+.dest-info strong {
+  display: inline-block;
+  margin-top: 10px;
+  color: #ffd166;
+  font-size: 1.1rem;
+}
+
+/* Promotional Section */
+.cta {
+  margin-top: 20px;
+}
+
+.cta .btn {
+  display: inline-block;
+}
+
+/* Smooth Section Appearance */
+.section-title {
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* Mobile Improvements */
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .cta h2 {
+    font-size: 1.8rem;
+  }
+}

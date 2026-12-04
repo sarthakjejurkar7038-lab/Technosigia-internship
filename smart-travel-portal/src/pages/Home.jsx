@@ -1,3 +1,4 @@
+import packages from '../data/packages.json'
 import { Link } from 'react-router-dom'
 import destinations from '../data/destinations.json'
 import tajMahal from '../assets/taj-mahal.jpg'
@@ -6,6 +7,7 @@ import '../styles/home.css'
 function Home() {
   const featured = destinations.slice(0, 4)
 
+  const popularPackages = packages.filter((pkg) => pkg.popular)
   const overlay =
     'linear-gradient(to top, rgba(15,42,67,0.92), ' +
     'rgba(15,42,67,0.35) 55%, rgba(15,42,67,0.1))'
@@ -33,6 +35,25 @@ function Home() {
         </div>
       </section>
 
+
+
+  {/* TRAVEL SUMMARY */}
+<section className="section">
+  <div className="container">
+    <div className="features">
+      <div className="feature">
+        <div className="feature-number">{destinations.length}</div>
+        <h3>Total Destinations</h3>
+      </div>
+
+      <div className="feature">
+        <div className="feature-number">{packages.length}</div>
+        <h3>Available Packages</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
       {/* POPULAR DESTINATIONS */}
       <section className="section">
         <div className="container">
@@ -57,6 +78,81 @@ function Home() {
           </div>
         </div>
       </section>
+
+
+{/* TRAVEL CATEGORIES */}
+<section className="section">
+  <div className="container">
+    <h2 className="section-title">Explore By Category</h2>
+    <p className="section-subtitle">
+      Choose your favourite type of destination
+    </p>
+
+    <div className="features">
+      <Link to="/destinations" className="feature">
+        <h3>🏰 Heritage</h3>
+        <p>Explore forts, palaces and historical places.</p>
+      </Link>
+
+      <Link to="/destinations" className="feature">
+        <h3>🏖️ Beach</h3>
+        <p>Enjoy beautiful beaches and relaxing holidays.</p>
+      </Link>
+
+      <Link to="/destinations" className="feature">
+        <h3>🏔️ Adventure</h3>
+        <p>Discover mountains and exciting adventures.</p>
+      </Link>
+    </div>
+  </div>
+</section>
+
+{/* POPULAR PACKAGES */}
+<section className="section">
+  <div className="container">
+    <h2 className="section-title">Popular Tour Packages</h2>
+    <p className="section-subtitle">
+      Explore our most popular travel packages
+    </p>
+
+    <div className="card-grid">
+      {popularPackages.map((pkg) => (
+        <Link
+          to={`/packages/${pkg.id}`}
+          className="dest-card"
+          key={pkg.id}
+          style={{ background: pkg.color }}
+        >
+          <div className="dest-info">
+            <h3>{pkg.title}</h3>
+            <p>{pkg.location}</p>
+            <p>{pkg.duration}</p>
+            <strong>₹{pkg.price.toLocaleString('en-IN')}</strong>
+          </div>
+        </Link>
+      ))}
+    </div>
+
+    <div className="hero-buttons">
+      <Link to="/packages" className="btn btn-primary">
+        View All Packages
+      </Link>
+    </div>
+  </div>
+</section>
+
+
+{/* SPECIAL OFFER */}
+<section className="cta">
+  <h2>Plan Your Dream Vacation Today!</h2>
+  <p>
+    Explore amazing destinations and find the perfect package
+    for your next adventure.
+  </p>
+  <Link to="/packages" className="btn btn-primary">
+    Explore Offers
+  </Link>
+</section>
 
       {/* WHY CHOOSE US */}
       <section className="section why">
