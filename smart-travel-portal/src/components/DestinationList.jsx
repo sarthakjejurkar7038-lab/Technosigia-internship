@@ -2,7 +2,7 @@ import DestinationCard from './DestinationCard'
 import '../styles/cards.css'
 
 function DestinationList({ destinations }) {
-  if (destinations.length === 0) {
+  if (!destinations || destinations.length === 0) {
     return <p className="empty-text">No destinations found.</p>
   }
 
