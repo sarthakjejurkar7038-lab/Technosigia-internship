@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import destinations from '../data/destinations.json'
 import '../styles/contact.css'
@@ -13,7 +14,6 @@ const initialValues = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// Today's date as YYYY-MM-DD (used by the date input)
 function getToday() {
   const d = new Date()
   const month = String(d.getMonth() + 1).padStart(2, '0')
@@ -21,7 +21,6 @@ function getToday() {
   return `${d.getFullYear()}-${month}-${day}`
 }
 
-// Checks every field and returns an object with the error messages
 function validate(values) {
   const errors = {}
   const travelers = Number(values.travelers)
@@ -63,7 +62,6 @@ function validate(values) {
   return errors
 }
 
-// Small reusable wrapper: label + input + error message
 function FormField({ label, htmlFor, error, children }) {
   return (
     <div className={error ? 'form-group has-error' : 'form-group'}>
@@ -83,19 +81,16 @@ function InquiryForm() {
   const [success, setSuccess] = useState(false)
   const [sentData, setSentData] = useState(null)
 
-  // Runs every time the user types or selects something
   const handleChange = (e) => {
     const { name, value } = e.target
     const newValues = { ...values, [name]: value }
     setValues(newValues)
 
-    // After the first Send click, re-check live so errors disappear when fixed
     if (triedSubmit) {
       setErrors(validate(newValues))
     }
   }
 
-  // Runs when the user clicks "Send Inquiry"
   const handleSubmit = (e) => {
     e.preventDefault()
     setTriedSubmit(true)
@@ -104,7 +99,22 @@ function InquiryForm() {
     setErrors(newErrors)
 
     if (Object.keys(newErrors).length === 0) {
-      console.log('Inquiry submitted:', values) // frontend only, no backend
+      const existingInquiries = JSON.parse(
+        localStorage.getItem('wanderlustInquiries') || '[]'
+      )
+
+      const newInquiry = {
+        id: Date.now(),
+        ...values,
+        status: 'New',
+        submittedAt: new Date().toLocaleString()
+      }
+
+      localStorage.setItem(
+        'wanderlustInquiries',
+        JSON.stringify([...existingInquiries, newInquiry])
+      )
+
       setSentData(values)
       setSuccess(true)
       setValues(initialValues)
@@ -118,7 +128,6 @@ function InquiryForm() {
     setErrors({})
   }
 
-  // SUCCESS MESSAGE
   if (success) {
     return (
       <div className="success-box">
@@ -142,11 +151,12 @@ function InquiryForm() {
     )
   }
 
-  // THE FORM
   return (
     <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
       <h2>Travel Inquiry</h2>
-      <p className="form-intro">Fill in the details below. All fields are required.</p>
+      <p className="form-intro">
+        Fill in the details below. All fields are required.
+      </p>
 
       <div className="form-row">
         <FormField label="Full Name" htmlFor="name" error={errors.name}>
@@ -173,7 +183,11 @@ function InquiryForm() {
       </div>
 
       <div className="form-row three">
-        <FormField label="Destination" htmlFor="destination" error={errors.destination}>
+        <FormField
+          label="Destination"
+          htmlFor="destination"
+          error={errors.destination}
+        >
           <select
             id="destination"
             name="destination"
@@ -189,7 +203,11 @@ function InquiryForm() {
           </select>
         </FormField>
 
-        <FormField label="Travel Date" htmlFor="travelDate" error={errors.travelDate}>
+        <FormField
+          label="Travel Date"
+          htmlFor="travelDate"
+          error={errors.travelDate}
+        >
           <input
             id="travelDate"
             name="travelDate"
@@ -200,7 +218,11 @@ function InquiryForm() {
           />
         </FormField>
 
-        <FormField label="Travelers" htmlFor="travelers" error={errors.travelers}>
+        <FormField
+          label="Travelers"
+          htmlFor="travelers"
+          error={errors.travelers}
+        >
           <input
             id="travelers"
             name="travelers"

@@ -28,6 +28,7 @@ function AdminLayout() {
       { keywords: ['category', 'categories'], path: '/admin/categories' },
       { keywords: ['user', 'users'], path: '/admin/users' },
       { keywords: ['offer', 'promotion'], path: '/admin/offers' },
+      { keywords: ['enquiry', 'enquiries', 'inquiry', 'inquiries'], path: '/admin/enquiries' },
       { keywords: ['setting'], path: '/admin/settings' }
     ]
 
@@ -55,6 +56,7 @@ function AdminLayout() {
           <NavLink to="/admin/categories">Manage Categories</NavLink>
           <NavLink to="/admin/users">Manage Users</NavLink>
           <NavLink to="/admin/offers">Manage Offers</NavLink>
+          <NavLink to="/admin/enquiries">Manage Enquiries</NavLink>
           <NavLink to="/admin/settings">Settings</NavLink>
         </nav>
 

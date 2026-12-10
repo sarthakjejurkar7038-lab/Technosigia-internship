@@ -1,3 +1,6 @@
+import Login from './pages/Login'
+import UserLogin from './pages/UserLogin'
+import ManageEnquiries from './admin/pages/ManageEnquiries'
 
 import { ActivityProvider } from './admin/context/ActivityContext'
 import AdminLogin from './admin/pages/AdminLogin'
@@ -45,6 +48,10 @@ function App() {
               {/* Public Website Routes */}
               <Route path="/" element={<Home />} />
 
+              <Route path="/user/login" element={<UserLogin />} />
+
+              <Route path="/login" element={<Login />} />
+
               <Route path="/destinations" element={<Destinations />} />
               <Route path="/destinations/:id" element={<DestinationDetails />} />
 
@@ -65,6 +72,7 @@ function App() {
                   <Route path="packages" element={<ManagePackages />} />
                   <Route path="categories" element={<ManageCategories />} />
                   <Route path="users" element={<ManageUsers />} />
+                  <Route path="enquiries" element={<ManageEnquiries />} />
                   <Route path="offers" element={<ManageOffers />} />
                   <Route path="settings" element={<AdminSettings />} />
                 </Route>

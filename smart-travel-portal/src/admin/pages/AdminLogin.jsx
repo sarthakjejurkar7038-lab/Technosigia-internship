@@ -1,10 +1,10 @@
 
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import '../../styles/admin-login.css'
 
 function AdminLogin() {
   const navigate = useNavigate()
-
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -24,39 +24,49 @@ function AdminLogin() {
   }
 
   return (
-    <div className="admin-login-page">
-      <form className="admin-login-card" onSubmit={handleLogin}>
-        <div className="login-icon">✈️</div>
+    <div className="professional-admin-login">
+      <div className="admin-login-panel">
+        <Link to="/login" className="admin-back-link">
+          ← Back to Login Options
+        </Link>
 
-        <h2>Admin Login</h2>
-        <p>Sign in to manage your travel portal.</p>
+        <div className="admin-brand-icon">✈️</div>
 
-        {error && <div className="login-error">{error}</div>}
+        <h1>Admin Portal</h1>
+        <p className="admin-login-subtitle">
+          Sign in to manage your WanderLust platform
+        </p>
 
-        <label>Email Address</label>
-        <input
-          type="email"
-          placeholder="Enter admin email"
-          value={email}
-          onChange={e => setEmail(e.target.value)}
-          required
-        />
+        <div className="admin-login-divider"></div>
 
-        <label>Password</label>
-        <input
-          type="password"
-          placeholder="Enter password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          required
-        />
+        <form onSubmit={handleLogin}>
+          {error && <div className="admin-login-error">{error}</div>}
 
-        <button type="submit" className="login-button">
-          Login
-        </button>
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter admin email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+          />
 
-        <small>Demo: admin@gmail.com / admin123</small>
-      </form>
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+          />
+
+          <button type="submit">Sign In to Dashboard</button>
+        </form>
+
+        <div className="admin-login-footer">
+          <span>🔒</span> Authorized administrators only
+        </div>
+      </div>
     </div>
   )
 }

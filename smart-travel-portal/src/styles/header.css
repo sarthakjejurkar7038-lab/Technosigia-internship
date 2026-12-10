@@ -88,3 +88,23 @@
     gap: 18px;
   }
 }
+
+.header-user-name {
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.header-logout-btn {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.header-logout-btn:hover {
+  background: #1d4ed8;
+}

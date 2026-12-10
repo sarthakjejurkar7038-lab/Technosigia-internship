@@ -1,0 +1,100 @@
+
+.user-login-page {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f1f5f9;
+}
+
+.user-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  padding: 38px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.09);
+}
+
+.user-login-icon {
+  font-size: 38px;
+  text-align: center;
+}
+
+.user-login-card h1 {
+  text-align: center;
+  color: #172554;
+  margin: 15px 0 8px;
+}
+
+.user-login-card > p {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.user-login-card label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.user-login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.user-login-card input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.user-login-card form > button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-login-message {
+  padding: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.user-login-switch {
+  margin-top: 22px;
+  text-align: center;
+  color: #64748b;
+}
+
+.user-login-switch button {
+  border: none;
+  background: none;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.user-login-back {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  color: #2563eb;
+  text-decoration: none;
+}
