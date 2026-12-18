@@ -1,0 +1,897 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$vStc3YH6bmOoQjfiEmLVv2$P4QKXmJ4Gk+nm9gC5ExbHmBVhyUlupcC0e8fntMtokg=",
+    "last_login": "2026-12-13T11:54:33.851Z",
+    "is_superuser": true,
+    "username": "Sarthak_Jejurkar",
+    "first_name": "Sarthak",
+    "last_name": "Jejurkar",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-12T16:06:11.602Z",
+    "email": "sarthakjejurkar7038@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$Rsq7CVNwSLIRGd0YRpasGU$AhOHjTibtUqInvZ/7MjvI6nM0VWOB2c9QBpHrc1Aufo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "demo",
+    "first_name": "Sarthak",
+    "last_name": "Jejurkar",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-13T11:47:29.004Z",
+    "email": "demo7038@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$3HMYQpP3VpSBs5QYCbqz7K$eYo9KGon1GodnU+K4/nR1MgaLOiX9MB06BzUhdmdNOU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Sarthak8125",
+    "first_name": "Sarthak",
+    "last_name": "Jejurkar",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-16T14:22:38.169Z",
+    "email": "sarthakjejurkar8999@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$YY8qYQsFQWUL9vuyBaa2Pj$aE5PNeYVzF9LMMuC8Rjp2XKwEbNx/rrCR9RYPLRfQwc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "amit",
+    "first_name": "Amit",
+    "last_name": "Kumar",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-16T15:49:43.813Z",
+    "email": "amit@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$eiZlNuPI45IVCtt6Isqmhv$nQEF0mx7XlGASuDGl1EMX7WTQ3uu0odlnoN2p3nDZdY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "sumit",
+    "first_name": "Sumitt",
+    "last_name": "Baglao",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-16T15:51:51.509Z",
+    "email": "sumit@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$H4Af3Ckdvjcil337VrzgOl$cxE18bvmBLg5/vNRVP88aPzdQk9AdVRs0llr1SSVG7M=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Shivam D",
+    "first_name": "Shivam",
+    "last_name": "D",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-17T18:16:28.702Z",
+    "email": "Shivam@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$4QQgOHUSLzOgxI3c9qOGSc$8KZOZRVIPd4Hk+5dWNaV/4U5kiKvneXRfZLjx4Aoi3I=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "sarji",
+    "first_name": "Sarji",
+    "last_name": "J",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-17T18:20:34.754Z",
+    "email": "sarji@gmail.com",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 2,
+  "fields": {
+    "name": "Agra",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "description": "Discover Agra, home to the magnificent Taj Mahal, one of the world's most iconic monuments. Explore the historic Agra Fort, beautiful Mughal architecture, and the rich cultural heritage of India.",
+    "image": "http://localhost:5173/images/destinations/agra.jpg",
+    "best_time_to_visit": "October–March",
+    "average_budget": "12000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:48:40.986Z",
+    "updated_at": "2026-12-16T14:48:40.986Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 3,
+  "fields": {
+    "name": "Goa",
+    "country": "India",
+    "state": "Goa",
+    "description": "Experience the beautiful beaches of Goa, known for its golden sands, vibrant nightlife, Portuguese heritage, and delicious coastal cuisine. Enjoy water activities, beach sunsets, and a relaxing holiday.",
+    "image": "http://localhost:5173/images/destinations/goa.jpg",
+    "best_time_to_visit": "November to February",
+    "average_budget": "18000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:49:41.842Z",
+    "updated_at": "2026-12-16T14:49:41.842Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 4,
+  "fields": {
+    "name": "Jaipur",
+    "country": "India",
+    "state": "Rajasthan",
+    "description": "Explore Jaipur, the famous Pink City of India, celebrated for its royal palaces, magnificent forts, colorful markets, and traditional Rajasthani culture. Visit Hawa Mahal, Amber Fort, and City Palace.",
+    "image": "http://localhost:5173/images/destinations/jaipur.jpg",
+    "best_time_to_visit": "October to March",
+    "average_budget": "15000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:50:39.875Z",
+    "updated_at": "2026-12-16T14:50:39.875Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 5,
+  "fields": {
+    "name": "Kerala",
+    "country": "India",
+    "state": "Kerala",
+    "description": "Discover the natural beauty of Kerala, known as God's Own Country. Enjoy peaceful backwaters, beautiful beaches, green tea plantations, waterfalls, and relaxing houseboat experiences.",
+    "image": "http://localhost:5173/images/destinations/kerala.jpg",
+    "best_time_to_visit": "September to March",
+    "average_budget": "20000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:51:30.598Z",
+    "updated_at": "2026-12-16T14:51:30.598Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 6,
+  "fields": {
+    "name": "Ladakh",
+    "country": "India",
+    "state": "Ladakh",
+    "description": "Experience the breathtaking landscapes of Ladakh, surrounded by snow-covered mountains, crystal-clear lakes, and beautiful monasteries. Enjoy scenic road trips, adventure activities, and peaceful mountain views.",
+    "image": "http://localhost:5173/images/destinations/ladakh.jpg",
+    "best_time_to_visit": "June to September",
+    "average_budget": "25000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:52:23.728Z",
+    "updated_at": "2026-12-16T14:52:23.728Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 7,
+  "fields": {
+    "name": "Manali",
+    "country": "India",
+    "state": "Himachal Pradesh",
+    "description": "Visit Manali, a beautiful hill station surrounded by snow-capped mountains, green valleys, and flowing rivers. Enjoy nature walks, adventure sports, peaceful landscapes, and memorable mountain holidays.",
+    "image": "http://localhost:5173/images/destinations/manali.jpg",
+    "best_time_to_visit": "March to June",
+    "average_budget": "15000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:53:14.015Z",
+    "updated_at": "2026-12-16T14:53:14.015Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 8,
+  "fields": {
+    "name": "Udaipur",
+    "country": "India",
+    "state": "Rajasthan",
+    "description": "Discover Udaipur, the City of Lakes, famous for its royal palaces, beautiful lakes, heritage hotels, and romantic surroundings. Enjoy boat rides on Lake Pichola and explore the city's royal architecture.",
+    "image": "http://localhost:5173/images/destinations/udaipur.jpg",
+    "best_time_to_visit": "September to March",
+    "average_budget": "16000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:54:04.237Z",
+    "updated_at": "2026-12-16T14:54:04.237Z"
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 9,
+  "fields": {
+    "name": "Varanasi",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "description": "Description:\r\nExplore Varanasi, one of the oldest living cities in the world, known for its sacred Ganga River, historic ghats, ancient temples, and spiritual atmosphere. Experience the beautiful Ganga Aarti and rich Indian traditions.",
+    "image": "http://localhost:5173/images/destinations/varanasi.jpg",
+    "best_time_to_visit": "October to March",
+    "average_budget": "10000.00",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:54:46.363Z",
+    "updated_at": "2026-12-16T14:54:46.363Z"
+  }
+},
+{
+  "model": "packages.package",
+  "pk": 1,
+  "fields": {
+    "title": "Royal Rajasthan Tour",
+    "destination": 8,
+    "description": "Experience the royal beauty of Rajasthan with an unforgettable journey through Jaipur, Udaipur, and Jodhpur. Explore magnificent forts, royal palaces, colorful markets, beautiful lakes, and traditional Rajasthani culture.",
+    "duration": "6 Days / 5 Nights",
+    "price": "32000.02",
+    "category": "Luxury",
+    "image": "http://localhost:5173/images/rajstan_package.png",
+    "inclusions": "Hotel accommodation, daily breakfast, sightseeing, local transportation, and tour assistance.",
+    "exclusions": "Airfare or train tickets, personal expenses, lunch and dinner, entry fees, and adventure activities.",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T14:58:06.837Z",
+    "updated_at": "2026-12-16T14:58:06.837Z"
+  }
+},
+{
+  "model": "packages.package",
+  "pk": 3,
+  "fields": {
+    "title": "Goa Beach Escape",
+    "destination": 3,
+    "description": "Enjoy a relaxing beach holiday in Goa with beautiful sandy beaches, stunning sunsets, exciting water activities, and vibrant coastal culture. Explore popular beaches, local markets, Portuguese architecture, and delicious Goan cuisine.",
+    "duration": "4 Days / 3 Nights",
+    "price": "18000.00",
+    "category": "Weekend",
+    "image": "http://localhost:5173/images/goa_package.png",
+    "inclusions": "Hotel accommodation, daily breakfast, local sightseeing, airport or railway station transfers, and tour assistance.",
+    "exclusions": "Flight or train tickets, lunch and dinner, water sports activities, personal expenses, and entry fees.",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T15:01:24.739Z",
+    "updated_at": "2026-12-16T15:01:24.739Z"
+  }
+},
+{
+  "model": "packages.package",
+  "pk": 4,
+  "fields": {
+    "title": "Kerala Nature Retreat",
+    "destination": 5,
+    "description": "Discover the natural beauty of Kerala through its peaceful backwaters, lush green tea plantations, beautiful waterfalls, and scenic hill stations. Enjoy a memorable holiday with nature, relaxation, and traditional Kerala experiences.",
+    "duration": "5 Days / 4 Nights",
+    "price": "22000.00",
+    "category": "Family",
+    "image": "http://localhost:5173/images/kerala_package.png",
+    "inclusions": "Hotel accommodation, daily breakfast, sightseeing, local transportation, and tour assistance.",
+    "exclusions": "Airfare or train tickets, lunch and dinner, personal expenses, boat activity charges, and entry fees.",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T15:02:43.571Z",
+    "updated_at": "2026-12-16T15:02:43.571Z"
+  }
+},
+{
+  "model": "packages.package",
+  "pk": 5,
+  "fields": {
+    "title": "Ladakh Adventure Expedition",
+    "destination": 6,
+    "description": "Explore the breathtaking beauty of Ladakh with an exciting mountain adventure. Visit stunning high-altitude lakes, ancient monasteries, dramatic mountain passes, and beautiful valleys while experiencing the unique culture of the Himalayas.",
+    "duration": "6 Days / 5 Nights",
+    "price": "28000.00",
+    "category": "Adventure",
+    "image": "http://localhost:5173/images/ladakh_package.png",
+    "inclusions": "Hotel or guesthouse accommodation, daily breakfast, local transportation, sightseeing, and tour assistance.",
+    "exclusions": "Airfare or train tickets, permits where applicable, personal expenses, lunch and dinner, and adventure activity charges.",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T15:05:02.671Z",
+    "updated_at": "2026-12-16T15:05:02.671Z"
+  }
+},
+{
+  "model": "packages.package",
+  "pk": 6,
+  "fields": {
+    "title": "Manali Mountain Holiday",
+    "destination": 7,
+    "description": "Description:\r\nEscape to the beautiful mountains of Manali and enjoy scenic valleys, snow-covered peaks, peaceful rivers, and refreshing natural surroundings. Explore popular attractions, experience local culture, and enjoy exciting mountain activities.",
+    "duration": "4 Days / 3 Nights",
+    "price": "16000.00",
+    "category": "Adventure",
+    "image": "http://localhost:5173/images/manali_package.png",
+    "inclusions": "Hotel accommodation, daily breakfast, local sightseeing, transportation, and tour assistance.",
+    "exclusions": "Airfare or train tickets, lunch and dinner, adventure sports, personal expenses, and entry fees.",
+    "is_featured": true,
+    "is_active": true,
+    "created_at": "2026-12-16T15:06:04.363Z",
+    "updated_at": "2026-12-16T15:06:04.363Z"
+  }
+},
+{
+  "model": "bookings.booking",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "package": 1,
+    "full_name": "Sarthak Jejurkar",
+    "email": "sarthakjejurkar7038@gmail.com",
+    "mobile_number": "9876543210",
+    "travel_date": "2027-01-15",
+    "travellers": 2,
+    "special_requests": "Window seat preferred",
+    "total_amount": "64000.04",
+    "status": "Confirmed",
+    "payment_status": "Unpaid",
+    "payment_method": "",
+    "created_at": "2026-12-16T15:13:38.928Z",
+    "updated_at": "2026-12-17T17:00:22.096Z"
+  }
+},
+{
+  "model": "bookings.booking",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "sumit"
+    ],
+    "package": 3,
+    "full_name": "Sumit Kumar",
+    "email": "sumit@gmail.com",
+    "mobile_number": "9578844555",
+    "travel_date": "2026-12-16",
+    "travellers": 1,
+    "special_requests": "hii  ewo nen",
+    "total_amount": "18000.00",
+    "status": "Pending",
+    "payment_status": "Unpaid",
+    "payment_method": "",
+    "created_at": "2026-12-16T17:02:51.232Z",
+    "updated_at": "2026-12-16T17:02:51.232Z"
+  }
+},
+{
+  "model": "bookings.booking",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "sumit"
+    ],
+    "package": 1,
+    "full_name": "Sumit Kumar",
+    "email": "sumit@gmail.com",
+    "mobile_number": "9578456984",
+    "travel_date": "2026-12-17",
+    "travellers": 2,
+    "special_requests": "hii i wnat to check",
+    "total_amount": "64000.04",
+    "status": "Pending",
+    "payment_status": "Unpaid",
+    "payment_method": "",
+    "created_at": "2026-12-16T17:06:56.813Z",
+    "updated_at": "2026-12-16T17:06:56.813Z"
+  }
+},
+{
+  "model": "bookings.booking",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "sumit"
+    ],
+    "package": 3,
+    "full_name": "Sumitt Baglao",
+    "email": "sumit@gmail.com",
+    "mobile_number": "9875613515",
+    "travel_date": "2026-12-18",
+    "travellers": 1,
+    "special_requests": "",
+    "total_amount": "18000.00",
+    "status": "Pending",
+    "payment_status": "Unpaid",
+    "payment_method": "",
+    "created_at": "2026-12-17T17:48:26.712Z",
+    "updated_at": "2026-12-17T17:48:26.712Z"
+  }
+},
+{
+  "model": "bookings.booking",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "sarji"
+    ],
+    "package": 4,
+    "full_name": "Sarji J",
+    "email": "sarji@gmail.com",
+    "mobile_number": "4784648878",
+    "travel_date": "2026-12-17",
+    "travellers": 1,
+    "special_requests": "",
+    "total_amount": "22000.00",
+    "status": "Pending",
+    "payment_status": "Paid",
+    "payment_method": "Pravasio Demo Payment",
+    "created_at": "2026-12-17T18:21:24.660Z",
+    "updated_at": "2026-12-17T18:21:24.775Z"
+  }
+},
+{
+  "model": "bookings.booking",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "package": 3,
+    "full_name": "Sarthak Jejurkar",
+    "email": "sarthakjejurkar7038@gmail.com",
+    "mobile_number": "9844879165",
+    "travel_date": "2026-12-18",
+    "travellers": 1,
+    "special_requests": "",
+    "total_amount": "18000.00",
+    "status": "Confirmed",
+    "payment_status": "Paid",
+    "payment_method": "Pravasio Demo Payment",
+    "created_at": "2026-12-17T18:40:26.482Z",
+    "updated_at": "2026-12-17T18:42:48.713Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "package": 4,
+    "rating": 5,
+    "title": "",
+    "comment": "The Royal Rajasthan Tour was a wonderful experience. Everything was well organized.",
+    "is_approved": true,
+    "created_at": "2026-12-16T15:17:46.665Z",
+    "updated_at": "2026-12-17T18:43:43.833Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "sumit"
+    ],
+    "package": 3,
+    "rating": 5,
+    "title": "",
+    "comment": "Nice Destination to explore",
+    "is_approved": true,
+    "created_at": "2026-12-17T14:43:03.590Z",
+    "updated_at": "2026-12-17T17:05:15.016Z"
+  }
+},
+{
+  "model": "enquiries.enquiry",
+  "pk": 1,
+  "fields": {
+    "full_name": "Sarthak Jejurkar",
+    "email": "sarthakjejurkar7038@gmail.com",
+    "phone": "9876543210",
+    "subject": "Travel Enquiry",
+    "message": "I am interested in knowing more about Pravasio travel packages.",
+    "status": "New",
+    "admin_notes": "",
+    "created_at": "2026-12-16T15:16:07.286Z",
+    "updated_at": "2026-12-16T15:16:07.286Z"
+  }
+},
+{
+  "model": "enquiries.enquiry",
+  "pk": 2,
+  "fields": {
+    "full_name": "Sumit Jadhav",
+    "email": "A@gamial.com",
+    "phone": "",
+    "subject": "Travel Inquiry - Jaipur",
+    "message": "Destination: Jaipur\nTravel Date: 2026-12-16\nNumber of Travelers: 2\n\nMessage:\nnbuis sdkhbvc difbv",
+    "status": "New",
+    "admin_notes": "",
+    "created_at": "2026-12-16T17:22:54.098Z",
+    "updated_at": "2026-12-16T17:22:54.098Z"
+  }
+},
+{
+  "model": "enquiries.enquiry",
+  "pk": 4,
+  "fields": {
+    "full_name": "Sarthak Jejurkar",
+    "email": "sarthak@gmail.com",
+    "phone": "",
+    "subject": "Travel Inquiry - Varanasi",
+    "message": "Destination: Varanasi\nTravel Date: 2026-12-18\nNumber of Travelers: 1\n\nMessage:\nTell Details Of the Package",
+    "status": "New",
+    "admin_notes": "",
+    "created_at": "2026-12-17T18:45:22.879Z",
+    "updated_at": "2026-12-17T18:45:48.005Z"
+  }
+},
+{
+  "model": "travel_offers.offer",
+  "pk": 1,
+  "fields": {
+    "title": "Winter Offer",
+    "discount": 12,
+    "validity": "2026-12-18",
+    "active": false,
+    "created_at": "2026-12-17T17:40:11.295Z",
+    "updated_at": "2026-12-17T17:40:20.649Z"
+  }
+},
+{
+  "model": "travel_offers.offer",
+  "pk": 3,
+  "fields": {
+    "title": "Winter Travel Special",
+    "discount": 15,
+    "validity": "2027-12-31",
+    "active": true,
+    "created_at": "2026-12-17T18:29:41.301Z",
+    "updated_at": "2026-12-17T18:33:10.331Z"
+  }
+},
+{
+  "model": "travel_offers.offer",
+  "pk": 4,
+  "fields": {
+    "title": "New sales",
+    "discount": 10,
+    "validity": "2026-12-18",
+    "active": true,
+    "created_at": "2026-12-17T18:46:30.769Z",
+    "updated_at": "2026-12-17T18:46:30.769Z"
+  }
+},
+{
+  "model": "authtoken.token",
+  "pk": "78e90cb57c4060781b2534b76f0dcd1155c2d370",
+  "fields": {
+    "user": [
+      "demo"
+    ],
+    "created": "2026-12-13T11:49:07.155Z"
+  }
+},
+{
+  "model": "authtoken.token",
+  "pk": "b4f06b21606e3ec2e5507fd98987dc526d5fab9b",
+  "fields": {
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "created": "2026-12-17T18:44:16.665Z"
+  }
+},
+{
+  "model": "authtoken.token",
+  "pk": "b7f65354d328e09ac83b601e0119885eb2fcb25c",
+  "fields": {
+    "user": [
+      "Sarthak8125"
+    ],
+    "created": "2026-12-17T15:30:54.865Z"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-12-16T14:37:28.401Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "1",
+    "object_repr": "Jaipur, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-12-16T14:48:40.999Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "2",
+    "object_repr": "Agra, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-12-16T14:49:41.845Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "3",
+    "object_repr": "Goa, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2026-12-16T14:50:39.879Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "4",
+    "object_repr": "Jaipur, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2026-12-16T14:51:30.601Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "5",
+    "object_repr": "Kerala, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2026-12-16T14:52:23.730Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "6",
+    "object_repr": "Ladakh, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2026-12-16T14:53:14.021Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "7",
+    "object_repr": "Manali, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2026-12-16T14:54:04.242Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "8",
+    "object_repr": "Udaipur, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2026-12-16T14:54:46.366Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "destinations",
+      "destination"
+    ],
+    "object_id": "9",
+    "object_repr": "Varanasi, India",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2026-12-16T14:58:06.853Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "packages",
+      "package"
+    ],
+    "object_id": "1",
+    "object_repr": "Royal Rajasthan Tour",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2026-12-16T14:59:34.161Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "packages",
+      "package"
+    ],
+    "object_id": "2",
+    "object_repr": "Golden Triangle Tour",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2026-12-16T15:01:24.745Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "packages",
+      "package"
+    ],
+    "object_id": "3",
+    "object_repr": "Goa Beach Escape",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2026-12-16T15:02:43.575Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "packages",
+      "package"
+    ],
+    "object_id": "4",
+    "object_repr": "Kerala Nature Retreat",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2026-12-16T15:05:02.676Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "packages",
+      "package"
+    ],
+    "object_id": "5",
+    "object_repr": "Ladakh Adventure Expedition",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2026-12-16T15:06:04.367Z",
+    "user": [
+      "Sarthak_Jejurkar"
+    ],
+    "content_type": [
+      "packages",
+      "package"
+    ],
+    "object_id": "6",
+    "object_repr": "Manali Mountain Holiday",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+}
+]
