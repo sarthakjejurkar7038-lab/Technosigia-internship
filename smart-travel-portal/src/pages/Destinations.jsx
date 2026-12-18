@@ -18,7 +18,7 @@ function Destinations() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // FETCH DESTINATIONS FROM DJANGO API
+  // Fetch destinations from Django API
   useEffect(() => {
     let active = true
 
@@ -28,12 +28,13 @@ function Destinations() {
         setError('')
 
         const data = await apiRequest('/destinations/')
+        console.log('API DESTINATIONS:', data)
 
         if (active) {
           const formattedDestinations = data.map((item) => ({
             id: item.id,
             name: item.name,
-            image: item.image_url || '',
+            image: item.image || '',
             location: [item.state, item.country]
               .filter(Boolean)
               .join(', '),
@@ -66,23 +67,19 @@ function Destinations() {
 
   const categories = [
     'All',
-    ...new Set(
-      destinations.map((d) => d.category).filter(Boolean)
-    ),
+    ...new Set(destinations.map((d) => d.category).filter(Boolean)),
   ]
 
   const regions = [
     'All',
-    ...new Set(
-      destinations.map((d) => d.region).filter(Boolean)
-    ),
+    ...new Set(destinations.map((d) => d.region).filter(Boolean)),
   ]
 
   const handleChange = (e) => {
-    setFilters({
-      ...filters,
+    setFilters((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    })
+    }))
   }
 
   const clearFilters = () => {
@@ -125,7 +122,6 @@ function Destinations() {
 
       <section className="section">
         <div className="container">
-
           <SearchFilters
             filters={filters}
             onChange={handleChange}
@@ -135,9 +131,7 @@ function Destinations() {
           />
 
           {loading ? (
-            <p className="empty-text">
-              Loading destinations...
-            </p>
+            <p className="empty-text">Loading destinations...</p>
           ) : error ? (
             <div className="no-results">
               <h3>Unable to load destinations</h3>
@@ -163,7 +157,6 @@ function Destinations() {
                   <p>
                     Try a different name or location, or change the filters.
                   </p>
-
                   <button
                     className="btn btn-primary"
                     onClick={clearFilters}
@@ -174,7 +167,6 @@ function Destinations() {
               )}
             </>
           )}
-
         </div>
       </section>
     </>

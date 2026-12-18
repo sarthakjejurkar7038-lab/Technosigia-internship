@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { useFavorites } from '../context/FavoritesContext'
 import '../styles/cards.css'
 
+const LIVE_IMAGE_BASE_URL = 'https://pravasio.onrender.com'
+
 function DestinationCard({
   id,
   name,
@@ -18,15 +20,41 @@ function DestinationCard({
   const { toggleFavorite, isFavorite } = useFavorites()
   const favorite = isFavorite(id)
 
+  // Handle destination image URLs
+  const getImageUrl = () => {
+    if (!image) return ''
+
+    const imageUrl = image.trim()
+
+    if (
+      imageUrl.includes('localhost:5173') ||
+      imageUrl.includes('127.0.0.1:5173')
+    ) {
+      return imageUrl.replace(
+        /^https?:\/\/(localhost|127\.0\.0\.1):5173/,
+        LIVE_IMAGE_BASE_URL
+      )
+    }
+
+    if (imageUrl.startsWith('/')) {
+      return `${LIVE_IMAGE_BASE_URL}${imageUrl}`
+    }
+
+    return imageUrl
+  }
+
+  const imageUrl = getImageUrl()
+  console.log('Destination Image:', name, imageUrl)
+
   return (
     <article className="destination-card">
 
       {/* DESTINATION IMAGE */}
       <div className="card-image" style={{ background: color }}>
 
-        {!imageFailed ? (
+        {!imageFailed && imageUrl ? (
           <img
-            src={image}
+            src={imageUrl}
             alt={name}
             loading="lazy"
             onError={() => setImageFailed(true)}
@@ -68,7 +96,7 @@ function DestinationCard({
             <span>Estimated price</span>
 
             <strong>
-              &#8377;{price.toLocaleString('en-IN')}
+              &#8377;{Number(price || 0).toLocaleString('en-IN')}
             </strong>
           </div>
 

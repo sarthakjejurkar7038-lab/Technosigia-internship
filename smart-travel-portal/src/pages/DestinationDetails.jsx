@@ -1,14 +1,19 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import destinations from '../data/destinations.json'
+import destinationDetails from '../data/destinations.json'
 import packages from '../data/packages.json'
 import PackageList from '../components/PackageList'
 import NotFound from './NotFound'
+import apiRequest from '../services/api'
 import '../styles/pages.css'
 
 function DestinationDetails() {
   const { id } = useParams()
+
+  const [destinations, setDestinations] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   const [travelDate, setTravelDate] = useState('')
   const [travellers, setTravellers] = useState('2')
@@ -17,34 +22,109 @@ function DestinationDetails() {
   const [formError, setFormError] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
 
-  const place = destinations.find(
+  // Fetch destination details from Django API
+  useEffect(() => {
+    let active = true
+
+    const fetchDestinations = async () => {
+      try {
+        setLoading(true)
+        setError('')
+
+        const data = await apiRequest('/destinations/')
+
+        if (active) {
+          setDestinations(data)
+        }
+      } catch (err) {
+        if (active) {
+          setError(err.message || 'Failed to load destination.')
+        }
+      } finally {
+        if (active) {
+          setLoading(false)
+        }
+      }
+    }
+
+    fetchDestinations()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Find destination from API
+  const apiPlace = destinations.find(
     (item) => item.id === Number(id)
   )
 
-  if (!place) {
-    return (
-      <NotFound
-        title="Destination not found"
-        message="We could not find a destination with this link."
-      />
-    )
-  }
+  // Match additional information using destination name
+  const extraDetails = apiPlace
+    ? destinationDetails.find(
+        (item) =>
+          item.name.trim().toLowerCase() ===
+          apiPlace.name.trim().toLowerCase()
+      )
+    : null
 
-  const keywords = [
-    ...place.name.split(' '),
-    ...place.location.split(',')
-  ]
-    .map((word) => word.trim().toLowerCase())
-    .filter((word) => word.length > 2 && word !== 'india')
+  // Combine API data and additional JSON information
+  const place = apiPlace
+    ? {
+        id: apiPlace.id,
+        name: apiPlace.name,
+        location: [
+          apiPlace.state,
+          apiPlace.country,
+        ].filter(Boolean).join(', '),
+        image: apiPlace.image || '',
+        description: apiPlace.description || '',
+        price: Number(apiPlace.average_budget || 0),
 
-  const related = packages.filter((pkg) => {
-    const packageInfo = `${pkg.title} ${pkg.location}`.toLowerCase()
+        category: extraDetails?.category || '',
+        region: extraDetails?.region || apiPlace.state || apiPlace.country,
+        color: extraDetails?.color || '#e8eef3',
 
-    return keywords.some((keyword) =>
-      packageInfo.includes(keyword)
-    )
-  })
+        attractions: extraDetails?.attractions || [],
+        bestTime:
+          extraDetails?.bestTime ||
+          apiPlace.best_time_to_visit ||
+          'Information not available',
 
+        budget:
+          extraDetails?.budget ||
+          `Rs. ${Number(apiPlace.average_budget || 0).toLocaleString('en-IN')} per person`,
+
+        travelInfo: extraDetails?.travelInfo || {
+          reach: 'Information not available',
+          stay: 'Information not available',
+          tip: 'Explore the destination and plan your journey.',
+        },
+      }
+    : null
+
+  // Find related packages
+  const keywords = place
+    ? [
+        ...place.name.split(' '),
+        ...place.location.split(','),
+      ]
+        .map((word) => word.trim().toLowerCase())
+        .filter((word) => word.length > 2 && word !== 'india')
+    : []
+
+  const related = place
+    ? packages.filter((pkg) => {
+        const packageInfo =
+          `${pkg.title} ${pkg.location}`.toLowerCase()
+
+        return keywords.some((keyword) =>
+          packageInfo.includes(keyword)
+        )
+      })
+    : []
+
+  // Custom trip request
   const handleCustomTripSubmit = (e) => {
     e.preventDefault()
 
@@ -57,12 +137,16 @@ function DestinationDetails() {
       )
 
       if (!user?.email) {
-        setFormError('Please login before submitting a trip request.')
+        setFormError(
+          'Please login before submitting a trip request.'
+        )
         return
       }
 
       if (!travelDate) {
-        setFormError('Please select your preferred travel date.')
+        setFormError(
+          'Please select your preferred travel date.'
+        )
         return
       }
 
@@ -71,7 +155,9 @@ function DestinationDetails() {
       today.setHours(0, 0, 0, 0)
 
       if (selectedDate < today) {
-        setFormError('Please select a future travel date.')
+        setFormError(
+          'Please select a future travel date.'
+        )
         return
       }
 
@@ -106,7 +192,7 @@ function DestinationDetails() {
         quotationStatus: 'Awaiting Admin Quotation',
         paymentStatus: 'Not Paid',
         paymentMethod: 'Not Selected',
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
       }
 
       localStorage.setItem(
@@ -127,6 +213,44 @@ function DestinationDetails() {
         'Unable to submit your request. Please try again.'
       )
     }
+  }
+
+  // Loading state
+  if (loading) {
+    return (
+      <section className="section">
+        <div className="container">
+          <p className="empty-text">
+            Loading destination details...
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  // API error
+  if (error) {
+    return (
+      <section className="section">
+        <div className="container no-results">
+          <h3>Unable to load destination</h3>
+          <p>{error}</p>
+          <Link to="/destinations" className="btn btn-primary">
+            Back to Destinations
+          </Link>
+        </div>
+      </section>
+    )
+  }
+
+  // Destination not found
+  if (!place) {
+    return (
+      <NotFound
+        title="Destination not found"
+        message="We could not find a destination with this link."
+      />
+    )
   }
 
   return (
