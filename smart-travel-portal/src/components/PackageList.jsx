@@ -20,6 +20,7 @@ function PackageList({ packages }) {
           highlights={item.highlights}
           color={item.color}
           popular={item.popular}
+          image={item.image || item.images?.[0] || ''}
         />
       ))}
     </div>

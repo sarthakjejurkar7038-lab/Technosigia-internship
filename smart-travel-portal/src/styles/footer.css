@@ -1,6 +1,13 @@
+
+/* ========================================
+   PRAVASIO - FOOTER
+======================================== */
+
 .footer {
   background: var(--navy);
   color: #cbd5e1;
+  width: 100%;
+  overflow: hidden;
 }
 
 .footer-grid {
@@ -27,9 +34,21 @@
   margin-bottom: 14px;
 }
 
+.footer p {
+  line-height: 1.7;
+}
+
 .footer li {
   margin-bottom: 8px;
   font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.footer li a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .footer li a:hover {
@@ -43,9 +62,70 @@
   font-size: 0.9rem;
 }
 
+.footer-bottom p {
+  margin: 0;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    padding-top: 45px;
+    padding-bottom: 35px;
+  }
+}
+
+/* MOBILE */
 @media (max-width: 768px) {
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+    padding-top: 40px;
+    padding-bottom: 30px;
+  }
+
+  .footer-grid > div {
+    width: 100%;
+  }
+
+  .footer-logo {
+    font-size: 1.5rem;
+  }
+
+  .footer h4 {
+    font-size: 1.05rem;
+  }
+
+  .footer li {
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom {
+    padding: 16px 15px;
+    font-size: 0.82rem;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .footer-grid {
+    gap: 23px;
+    padding-top: 32px;
+    padding-bottom: 25px;
+  }
+
+  .footer-logo {
+    font-size: 1.4rem;
+  }
+
+  .footer p,
+  .footer li {
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom {
+    font-size: 0.75rem;
+    padding: 14px 10px;
   }
 }

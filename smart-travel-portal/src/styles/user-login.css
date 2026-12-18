@@ -1,20 +1,26 @@
 
+/* ==============================
+   PRAVASIO - USER LOGIN & REGISTER
+================================ */
+
 .user-login-page {
   min-height: 80vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+  padding: 45px 20px;
   background: #f1f5f9;
+  box-sizing: border-box;
 }
 
 .user-login-card {
   width: 100%;
   max-width: 440px;
-  background: #fff;
   padding: 38px;
+  background: #ffffff;
   border-radius: 18px;
   box-shadow: 0 10px 35px rgba(15, 23, 42, 0.09);
+  box-sizing: border-box;
 }
 
 .user-login-icon {
@@ -24,77 +30,401 @@
 
 .user-login-card h1 {
   text-align: center;
-  color: #172554;
+  color: #142b4a;
   margin: 15px 0 8px;
+  font-size: 28px;
+  line-height: 1.3;
 }
 
 .user-login-card > p {
   text-align: center;
   color: #64748b;
   margin-bottom: 25px;
+  line-height: 1.6;
+  font-size: 14px;
 }
+
+/* FORM LABELS */
 
 .user-login-card label {
   display: block;
   margin: 16px 0 8px;
   font-weight: 600;
   color: #334155;
+  font-size: 14px;
 }
+
+/* INPUT FIELDS */
 
 .user-login-card input {
   width: 100%;
-  padding: 13px;
+  height: 48px;
+  padding: 0 14px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 15px;
   box-sizing: border-box;
+  background: #ffffff;
+  color: #1e293b;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .user-login-card input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #c49a45;
+  box-shadow: 0 0 0 3px rgba(196, 154, 69, 0.12);
 }
+
+.user-login-card input::placeholder {
+  color: #94a3b8;
+}
+
+/* PASSWORD FIELD */
+
+.password-field {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 48px 0 14px;
+  box-sizing: border-box;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  z-index: 2;
+}
+
+.password-toggle:hover {
+  color: #c49a45;
+  background: rgba(196, 154, 69, 0.10);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #c49a45;
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+
+/* SUBMIT BUTTON */
 
 .user-login-card form > button {
   width: 100%;
-  padding: 14px;
+  min-height: 48px;
+  padding: 13px 16px;
   margin-top: 24px;
   border: none;
   border-radius: 8px;
-  background: #2563eb;
-  color: white;
+  background: #142b4a;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
 }
 
-.user-login-message {
-  padding: 10px;
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-radius: 7px;
-  font-size: 14px;
+.user-login-card form > button:hover {
+  background: #c49a45;
+  color: #142b4a;
 }
+
+.user-login-card form > button:active {
+  transform: scale(0.98);
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.user-login-message {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user-login-message.success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.user-login-message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* LOGIN / REGISTER SWITCH */
 
 .user-login-switch {
   margin-top: 22px;
   text-align: center;
   color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .user-login-switch button {
   border: none;
   background: none;
-  color: #2563eb;
-  font-weight: 600;
+  color: #b58a36;
+  font-weight: 700;
   cursor: pointer;
   margin-left: 5px;
+  font-size: inherit;
 }
+
+.user-login-switch button:hover {
+  color: #142b4a;
+}
+
+/* BACK LINK */
 
 .user-login-back {
   display: block;
   text-align: center;
   margin-top: 18px;
-  color: #2563eb;
+  color: #64748b;
   text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.user-login-back:hover {
+  color: #c49a45;
+}
+
+/* LAPTOP */
+
+@media (max-width: 1024px) {
+  .user-login-card {
+    max-width: 430px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .user-login-page {
+    min-height: 75vh;
+    padding: 40px 20px;
+  }
+
+  .user-login-card {
+    max-width: 420px;
+    padding: 34px;
+  }
+
+  .user-login-card h1 {
+    font-size: 26px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .user-login-page {
+    min-height: auto;
+    padding: 30px 15px;
+  }
+
+  .user-login-card {
+    max-width: 440px;
+    padding: 28px 22px;
+    border-radius: 15px;
+  }
+
+  .user-login-icon {
+    font-size: 34px;
+  }
+
+  .user-login-card h1 {
+    font-size: 24px;
+  }
+
+  .user-login-card > p {
+    font-size: 13px;
+    margin-bottom: 22px;
+  }
+
+  .user-login-card label {
+    font-size: 13px;
+  }
+
+  .user-login-card input {
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .password-field input {
+    height: 46px;
+  }
+
+  .user-login-card form > button {
+    min-height: 46px;
+    font-size: 15px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .user-login-page {
+    padding: 24px 12px;
+  }
+
+  .user-login-card {
+    padding: 25px 17px;
+  }
+
+  .user-login-card h1 {
+    font-size: 22px;
+  }
+
+  .user-login-card > p {
+    font-size: 12px;
+  }
+
+  .user-login-switch,
+  .user-login-back {
+    font-size: 13px;
+  }
+
+  .user-login-message {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+  .password-toggle:hover,
+  .user-login-card form > button:hover {
+    background: initial;
+  }
+
+  .user-login-card form > button:hover {
+    background: #142b4a;
+    color: #ffffff;
+  }
+}
+
+
+
+/* ==============================
+   FORGOT USERNAME / PASSWORD
+================================ */
+
+.user-forgot-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.user-forgot-links button {
+  border: none;
+  background: transparent;
+  color: #b58a36;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+.user-forgot-links button:hover {
+  color: #142b4a;
+  text-decoration: underline;
+}
+
+.user-recovery-back {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #142b4a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-recovery-back:hover {
+  border-color: #c49a45;
+  color: #b58a36;
+}
+
+.recovered-account {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px;
+  margin-top: 18px;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  background: #ecfdf5;
+}
+
+.recovered-account span {
+  color: #047857;
+  font-size: 12px;
+}
+
+.recovered-account strong {
+  color: #065f46;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.recovery-demo-note {
+  margin-top: 15px !important;
+  margin-bottom: 0 !important;
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+  line-height: 1.5;
+}
+
+@media (max-width: 380px) {
+  .user-forgot-links {
+    gap: 7px;
+  }
+
+  .user-forgot-links button {
+    font-size: 12px;
+  }
 }

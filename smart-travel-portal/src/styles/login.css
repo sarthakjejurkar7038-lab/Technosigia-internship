@@ -1,80 +1,211 @@
 
+/* ========================================
+   PRAVASIO - LOGIN SELECTION PAGE
+======================================== */
+
 .login-selection-page {
   min-height: 75vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+  padding: 50px 20px;
   background: #f5f7fb;
+  box-sizing: border-box;
 }
 
 .login-selection-card {
   width: 100%;
   max-width: 750px;
-  padding: 40px;
+  padding: 45px 40px;
   text-align: center;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
 }
 
 .login-selection-card h1 {
   color: #172554;
+  font-size: 32px;
   margin-bottom: 10px;
 }
 
 .login-selection-card > p {
   color: #64748b;
-  margin-bottom: 30px;
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.6;
 }
 
 .login-options {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .login-option {
-  padding: 30px 20px;
+  min-width: 0;
+  padding: 32px 20px;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 14px;
   text-decoration: none;
   color: #1e293b;
-  transition: 0.3s;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .login-option:hover {
-  border-color: #2563eb;
+  border-color: #c49a45;
   transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 8px 22px rgba(196, 154, 69, 0.14);
 }
 
 .login-option span {
-  font-size: 35px;
+  display: inline-block;
+  font-size: 38px;
+  margin-bottom: 5px;
 }
 
 .login-option h2 {
-  margin: 15px 0 8px;
+  color: #172554;
+  font-size: 21px;
+  margin: 12px 0 8px;
 }
 
 .login-option p {
   color: #64748b;
   font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .back-home {
   display: inline-block;
-  margin-top: 25px;
-  color: #2563eb;
+  margin-top: 28px;
+  color: #a77b2d;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-@media (max-width: 600px) {
+.back-home:hover {
+  color: #172554;
+  text-decoration: underline;
+}
+
+/* LAPTOP */
+@media (max-width: 1024px) {
   .login-selection-card {
-    padding: 25px 15px;
+    max-width: 700px;
+    padding: 40px 32px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .login-selection-page {
+    min-height: 70vh;
+    padding: 40px 20px;
+  }
+
+  .login-selection-card {
+    max-width: 620px;
+    padding: 35px 25px;
+  }
+
+  .login-selection-card h1 {
+    font-size: 28px;
+  }
+
+  .login-options {
+    gap: 16px;
+  }
+
+  .login-option {
+    padding: 27px 15px;
+  }
+
+  .login-option h2 {
+    font-size: 19px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .login-selection-page {
+    min-height: auto;
+    padding: 35px 15px;
+  }
+
+  .login-selection-card {
+    padding: 30px 18px;
+    border-radius: 15px;
+  }
+
+  .login-selection-card h1 {
+    font-size: 25px;
+  }
+
+  .login-selection-card > p {
+    font-size: 14px;
+    margin-bottom: 25px;
   }
 
   .login-options {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .login-option {
+    padding: 25px 18px;
+  }
+
+  .login-option span {
+    font-size: 34px;
+  }
+
+  .login-option h2 {
+    font-size: 19px;
+    margin: 10px 0 7px;
+  }
+
+  .login-option p {
+    font-size: 13px;
+  }
+
+  .back-home {
+    margin-top: 23px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .login-selection-page {
+    padding: 25px 12px;
+  }
+
+  .login-selection-card {
+    padding: 25px 14px;
+  }
+
+  .login-selection-card h1 {
+    font-size: 22px;
+  }
+
+  .login-option {
+    padding: 22px 14px;
+  }
+
+  .login-option h2 {
+    font-size: 18px;
+  }
+}
+
+/* TOUCH DEVICES */
+@media (hover: none) {
+  .login-option:hover {
+    transform: none;
   }
 }

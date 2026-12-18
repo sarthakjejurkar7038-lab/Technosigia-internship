@@ -1,6 +1,6 @@
 
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useActivity } from '../context/ActivityContext'
 import '../admin.css'
 
@@ -11,6 +11,61 @@ function AdminLayout() {
   const [search, setSearch] = useState('')
   const [showNotifications, setShowNotifications] = useState(false)
 
+  const [adminName, setAdminName] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('adminSettings'))
+      return saved?.adminName || 'Admin'
+    } catch {
+      return 'Admin'
+    }
+  })
+
+  const [notificationsEnabled, setNotificationsEnabled] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('adminSettings'))
+      return saved?.notifications ?? true
+    } catch {
+      return true
+    }
+  })
+
+  useEffect(() => {
+    const updateAdminSettings = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('adminSettings'))
+
+        setAdminName(saved?.adminName || 'Admin')
+        setNotificationsEnabled(saved?.notifications ?? true)
+
+        if (saved?.notifications === false) {
+          setShowNotifications(false)
+        }
+      } catch {
+        setAdminName('Admin')
+        setNotificationsEnabled(true)
+      }
+    }
+
+    window.addEventListener('adminSettingsUpdated', updateAdminSettings)
+
+    return () => {
+      window.removeEventListener('adminSettingsUpdated', updateAdminSettings)
+    }
+  }, [])
+
+  const pages = [
+    { keywords: ['dashboard', 'home'], path: '/admin' },
+    { keywords: ['destination', 'destinations'], path: '/admin/destinations' },
+    { keywords: ['package', 'packages', 'travel'], path: '/admin/packages' },
+    { keywords: ['booking', 'bookings', 'reservation'], path: '/admin/bookings' },
+    { keywords: ['review', 'reviews', 'rating'], path: '/admin/reviews' },
+    { keywords: ['category', 'categories'], path: '/admin/categories' },
+    { keywords: ['user', 'users'], path: '/admin/users' },
+    { keywords: ['offer', 'offers', 'promotion'], path: '/admin/offers' },
+    { keywords: ['enquiry', 'enquiries', 'inquiry', 'inquiries'], path: '/admin/enquiries' },
+    { keywords: ['setting', 'settings'], path: '/admin/settings' }
+  ]
+
   const handleLogout = () => {
     addActivity('Admin logged out')
     localStorage.removeItem('adminLogin')
@@ -18,28 +73,23 @@ function AdminLayout() {
   }
 
   const handleSearch = (e) => {
-    const value = e.target.value
-    setSearch(value)
+    setSearch(e.target.value)
+  }
 
-    const pages = [
-      { keywords: ['dashboard', 'home'], path: '/admin' },
-      { keywords: ['destination'], path: '/admin/destinations' },
-      { keywords: ['package', 'travel'], path: '/admin/packages' },
-      { keywords: ['category', 'categories'], path: '/admin/categories' },
-      { keywords: ['user', 'users'], path: '/admin/users' },
-      { keywords: ['offer', 'promotion'], path: '/admin/offers' },
-      { keywords: ['enquiry', 'enquiries', 'inquiry', 'inquiries'], path: '/admin/enquiries' },
-      { keywords: ['setting'], path: '/admin/settings' }
-    ]
+  const handleSearchSubmit = (e) => {
+    e.preventDefault()
+
+    const value = search.trim().toLowerCase()
+
+    if (!value) return
 
     const matchedPage = pages.find(page =>
-      page.keywords.some(keyword =>
-        keyword.includes(value.trim().toLowerCase())
-      )
+      page.keywords.some(keyword => keyword === value)
     )
 
-    if (value.trim() && matchedPage) {
+    if (matchedPage) {
       navigate(matchedPage.path)
+      setSearch('')
     }
   }
 
@@ -53,6 +103,8 @@ function AdminLayout() {
           <NavLink to="/admin" end>Dashboard</NavLink>
           <NavLink to="/admin/destinations">Manage Destinations</NavLink>
           <NavLink to="/admin/packages">Manage Travel Packages</NavLink>
+          <NavLink to="/admin/bookings">Manage Bookings</NavLink>
+          <NavLink to="/admin/reviews">Manage Reviews</NavLink>
           <NavLink to="/admin/categories">Manage Categories</NavLink>
           <NavLink to="/admin/users">Manage Users</NavLink>
           <NavLink to="/admin/offers">Manage Offers</NavLink>
@@ -60,10 +112,7 @@ function AdminLayout() {
           <NavLink to="/admin/settings">Settings</NavLink>
         </nav>
 
-        <button
-          className="sidebar-logout"
-          onClick={handleLogout}
-        >
+        <button className="sidebar-logout" onClick={handleLogout}>
           Logout
         </button>
       </aside>
@@ -71,69 +120,73 @@ function AdminLayout() {
       <div className="admin-main">
 
         <header className="admin-topbar">
+
           <div className="topbar-left">
             <h3>Admin Dashboard</h3>
           </div>
 
           <div className="topbar-right">
 
-            <input
-              type="text"
-              className="admin-search"
-              placeholder="Search admin pages..."
-              value={search}
-              onChange={handleSearch}
-            />
+            <form onSubmit={handleSearchSubmit}>
+              <input
+                type="text"
+                className="admin-search"
+                placeholder="Search admin pages..."
+                value={search}
+                onChange={handleSearch}
+              />
+            </form>
 
-            <div className="notification-container">
-              <button
-                className="notification-button"
-                onClick={() =>
-                  setShowNotifications(prev => !prev)
-                }
-                title="Notifications"
-              >
-                🔔
-                {activities.length > 0 && (
-                  <span className="notification-count">
-                    {activities.length}
-                  </span>
-                )}
-              </button>
+            {notificationsEnabled && (
+              <div className="notification-container">
 
-              {showNotifications && (
-                <div className="notification-dropdown">
-                  <h4>Recent Notifications</h4>
+                <button
+                  className="notification-button"
+                  onClick={() => setShowNotifications(prev => !prev)}
+                  title="Notifications"
+                >
+                  🔔
 
-                  {activities.length > 0 ? (
-                    activities.slice(0, 5).map(activity => (
-                      <div
-                        className="notification-item"
-                        key={activity.id}
-                      >
-                        <p>{activity.message}</p>
-                        <small>{activity.date}</small>
-                      </div>
-                    ))
-                  ) : (
-                    <p>No notifications available.</p>
+                  {activities.length > 0 && (
+                    <span className="notification-count">
+                      {activities.length}
+                    </span>
                   )}
-                </div>
-              )}
-            </div>
+                </button>
+
+                {showNotifications && (
+                  <div className="notification-dropdown">
+                    <h4>Recent Notifications</h4>
+
+                    {activities.length > 0 ? (
+                      activities.slice(0, 5).map(activity => (
+                        <div
+                          className="notification-item"
+                          key={activity.id}
+                        >
+                          <p>{activity.message}</p>
+                          <small>{activity.date}</small>
+                        </div>
+                      ))
+                    ) : (
+                      <p>No notifications available.</p>
+                    )}
+                  </div>
+                )}
+
+              </div>
+            )}
 
             <div className="admin-profile">
               <span>👤</span>
+
               <div>
-                <strong>Admin</strong>
+                <strong>{adminName}</strong>
                 <small>Administrator</small>
               </div>
             </div>
 
-            <button
-              className="topbar-logout"
-              onClick={handleLogout}
-            >
+            <button className="topbar-logout" onClick={handleLogout}>
               Logout
             </button>
 

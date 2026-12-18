@@ -190,3 +190,113 @@
     padding: 22px;
   }
 }
+
+
+/* ========================================
+   CONTACT PAGE - RESPONSIVE IMPROVEMENTS
+======================================== */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .inquiry-form,
+  .success-box,
+  .contact-info {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .contact-layout {
+    gap: 20px;
+  }
+
+  .inquiry-form,
+  .success-box,
+  .contact-info {
+    padding: 22px 18px;
+    border-radius: 13px;
+  }
+
+  .inquiry-form h2,
+  .success-box h2 {
+    font-size: 1.45rem;
+  }
+
+  .contact-info h3 {
+    font-size: 1.3rem;
+  }
+
+  .form-row,
+  .form-row.three {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .submit-btn {
+    min-height: 46px;
+  }
+
+  .success-box {
+    padding: 32px 18px;
+  }
+
+  .success-summary {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
+
+  .success-summary li {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .inquiry-form,
+  .success-box,
+  .contact-info {
+    padding: 18px 14px;
+  }
+
+  .inquiry-form h2,
+  .success-box h2 {
+    font-size: 1.3rem;
+  }
+
+  .form-intro {
+    font-size: 13px;
+  }
+
+  .contact-info li {
+    margin-bottom: 15px;
+  }
+
+  .contact-info span {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .success-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 1.9rem;
+  }
+}

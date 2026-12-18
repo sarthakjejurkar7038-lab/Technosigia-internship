@@ -1,45 +1,17 @@
 
 import { useEffect, useState } from 'react'
 import { useActivity } from '../context/ActivityContext'
-
-const defaultOffers = [
-  {
-    id: 1,
-    title: 'New Year Special',
-    discount: 20,
-    validity: '2027-01-31',
-    active: true
-  },
-  {
-    id: 2,
-    title: 'Winter Holiday Offer',
-    discount: 15,
-    validity: '2027-02-28',
-    active: true
-  },
-  {
-    id: 3,
-    title: 'Summer Travel Deal',
-    discount: 10,
-    validity: '2026-06-30',
-    active: false
-  }
-]
+import apiRequest from '../../services/api'
 
 function ManageOffers() {
   const { addActivity } = useActivity()
 
-  const [offers, setOffers] = useState(() => {
-    try {
-      const saved = localStorage.getItem('adminOffers')
-      return saved ? JSON.parse(saved) : defaultOffers
-    } catch {
-      return defaultOffers
-    }
-  })
-
+  const [offers, setOffers] = useState([])
   const [showForm, setShowForm] = useState(false)
   const [editId, setEditId] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   const [formData, setFormData] = useState({
     title: '',
@@ -47,9 +19,28 @@ function ManageOffers() {
     validity: ''
   })
 
+  const today = new Date().toLocaleDateString('en-CA')
+
+  const loadOffers = async () => {
+    try {
+      setLoading(true)
+      setError('')
+
+      const data = await apiRequest('/offers/', {
+        isAdmin: true
+      })
+
+      setOffers(Array.isArray(data) ? data : data.results || [])
+    } catch (err) {
+      setError(err.message || 'Failed to load offers.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   useEffect(() => {
-    localStorage.setItem('adminOffers', JSON.stringify(offers))
-  }, [offers])
+    loadOffers()
+  }, [])
 
   const handleChange = (e) => {
     setFormData({
@@ -66,44 +57,65 @@ function ManageOffers() {
       discount: '',
       validity: ''
     })
+    setError('')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     const offerTitle = formData.title.trim()
+    const discount = Number(formData.discount)
 
-    if (!offerTitle) return
-
-    if (editId !== null) {
-      setOffers(prev =>
-        prev.map(offer =>
-          offer.id === editId
-            ? {
-                ...offer,
-                title: offerTitle,
-                discount: Number(formData.discount),
-                validity: formData.validity
-              }
-            : offer
-        )
-      )
-
-      addActivity(`Offer updated: ${offerTitle}`)
-    } else {
-      const newOffer = {
-        id: Date.now(),
-        title: offerTitle,
-        discount: Number(formData.discount),
-        validity: formData.validity,
-        active: true
-      }
-
-      setOffers(prev => [...prev, newOffer])
-      addActivity(`New offer added: ${offerTitle}`)
+    if (!offerTitle) {
+      setError('Please enter an offer title.')
+      return
     }
 
-    closeForm()
+    if (!Number.isInteger(discount) || discount < 1 || discount > 100) {
+      setError('Discount must be between 1 and 100.')
+      return
+    }
+
+    if (!formData.validity || formData.validity < today) {
+      setError('Please select a valid future date.')
+      return
+    }
+
+    try {
+      setSaving(true)
+      setError('')
+
+      const payload = {
+        title: offerTitle,
+        discount,
+        validity: formData.validity
+      }
+
+      if (editId !== null) {
+        await apiRequest(`/offers/${editId}/`, {
+          method: 'PATCH',
+          isAdmin: true,
+          body: JSON.stringify(payload)
+        })
+
+        addActivity(`Offer updated: ${offerTitle}`)
+      } else {
+        await apiRequest('/offers/', {
+          method: 'POST',
+          isAdmin: true,
+          body: JSON.stringify(payload)
+        })
+
+        addActivity(`New offer added: ${offerTitle}`)
+      }
+
+      closeForm()
+      await loadOffers()
+    } catch (err) {
+      setError(err.message || 'Failed to save offer.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   const handleEdit = (offer) => {
@@ -115,36 +127,53 @@ function ManageOffers() {
       validity: offer.validity
     })
 
+    setError('')
     setShowForm(true)
   }
 
-  const toggleStatus = (offer) => {
-    const newStatus = !offer.active
+  const toggleStatus = async (offer) => {
+    try {
+      setError('')
 
-    setOffers(prev =>
-      prev.map(item =>
-        item.id === offer.id
-          ? { ...item, active: newStatus }
-          : item
+      const newStatus = !offer.active
+
+      await apiRequest(`/offers/${offer.id}/`, {
+        method: 'PATCH',
+        isAdmin: true,
+        body: JSON.stringify({
+          active: newStatus
+        })
+      })
+
+      addActivity(
+        `Offer ${newStatus ? 'activated' : 'deactivated'}: ${offer.title}`
       )
-    )
 
-    addActivity(
-      `Offer ${newStatus ? 'activated' : 'deactivated'}: ${offer.title}`
-    )
+      await loadOffers()
+    } catch (err) {
+      setError(err.message || 'Failed to update offer status.')
+    }
   }
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     const selectedOffer = offers.find(offer => offer.id === id)
 
-    if (
-      window.confirm('Are you sure you want to delete this offer?')
-    ) {
-      setOffers(prev =>
-        prev.filter(offer => offer.id !== id)
-      )
+    if (!selectedOffer) return
 
-      addActivity(`Offer deleted: ${selectedOffer.title}`)
+    if (window.confirm('Are you sure you want to delete this offer?')) {
+      try {
+        setError('')
+
+        await apiRequest(`/offers/${id}/`, {
+          method: 'DELETE',
+          isAdmin: true
+        })
+
+        addActivity(`Offer deleted: ${selectedOffer.title}`)
+        await loadOffers()
+      } catch (err) {
+        setError(err.message || 'Failed to delete offer.')
+      }
     }
   }
 
@@ -159,11 +188,20 @@ function ManageOffers() {
 
         <button
           className="add-button"
-          onClick={() => setShowForm(true)}
+          onClick={() => {
+            setError('')
+            setShowForm(true)
+          }}
         >
           + Add Offer
         </button>
       </div>
+
+      {error && (
+        <p style={{ color: 'red', margin: '10px 0' }} role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="manage-toolbar">
         <span className="total-count">
@@ -184,65 +222,77 @@ function ManageOffers() {
           </thead>
 
           <tbody>
-            {offers.map(offer => {
-              const isExpired =
-                new Date(offer.validity + 'T23:59:59') < new Date()
-
-              return (
-                <tr key={offer.id}>
-                  <td><strong>{offer.title}</strong></td>
-                  <td>{offer.discount}%</td>
-                  <td>{offer.validity}</td>
-
-                  <td>
-                    <span className={
-                      isExpired
-                        ? 'status-inactive'
-                        : offer.active
-                          ? 'status-active'
-                          : 'status-inactive'
-                    }>
-                      {isExpired
-                        ? 'Expired'
-                        : offer.active
-                          ? 'Active'
-                          : 'Inactive'}
-                    </span>
-                  </td>
-
-                  <td>
-                    <div className="table-actions">
-                      <button
-                        className="edit-button"
-                        onClick={() => handleEdit(offer)}
-                      >
-                        Edit
-                      </button>
-
-                      <button
-                        className="edit-button"
-                        onClick={() => toggleStatus(offer)}
-                        disabled={isExpired}
-                      >
-                        {offer.active ? 'Deactivate' : 'Activate'}
-                      </button>
-
-                      <button
-                        className="delete-button"
-                        onClick={() => handleDelete(offer.id)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              )
-            })}
-
-            {offers.length === 0 && (
+            {loading ? (
               <tr>
-                <td colSpan="5">No offers available.</td>
+                <td colSpan="5">Loading offers...</td>
               </tr>
+            ) : (
+              <>
+                {offers.map(offer => {
+                  const isExpired =
+                    offer.validity < today
+
+                  return (
+                    <tr key={offer.id}>
+                      <td>
+                        <strong>{offer.title}</strong>
+                      </td>
+
+                      <td>{offer.discount}%</td>
+
+                      <td>{offer.validity}</td>
+
+                      <td>
+                        <span className={
+                          isExpired
+                            ? 'status-inactive'
+                            : offer.active
+                              ? 'status-active'
+                              : 'status-inactive'
+                        }>
+                          {isExpired
+                            ? 'Expired'
+                            : offer.active
+                              ? 'Active'
+                              : 'Inactive'}
+                        </span>
+                      </td>
+
+                      <td>
+                        <div className="table-actions">
+                          <button
+                            className="edit-button"
+                            onClick={() => handleEdit(offer)}
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            className="edit-button"
+                            onClick={() => toggleStatus(offer)}
+                            disabled={isExpired}
+                          >
+                            {offer.active ? 'Deactivate' : 'Activate'}
+                          </button>
+
+                          <button
+                            className="delete-button"
+                            onClick={() => handleDelete(offer.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                })}
+
+                {offers.length === 0 && (
+                  <tr>
+                    <td colSpan="5">No offers available.</td>
+                  </tr>
+                )}
+              </>
             )}
           </tbody>
         </table>
@@ -271,6 +321,7 @@ function ManageOffers() {
                 placeholder="Discount Percentage"
                 min="1"
                 max="100"
+                step="1"
                 value={formData.discount}
                 onChange={handleChange}
                 required
@@ -281,20 +332,30 @@ function ManageOffers() {
               <input
                 type="date"
                 name="validity"
+                min={today}
                 value={formData.validity}
                 onChange={handleChange}
                 required
               />
 
               <div className="form-buttons">
-                <button type="submit" className="add-button">
-                  {editId !== null ? 'Update Offer' : 'Save Offer'}
+                <button
+                  type="submit"
+                  className="add-button"
+                  disabled={saving}
+                >
+                  {saving
+                    ? 'Saving...'
+                    : editId !== null
+                      ? 'Update Offer'
+                      : 'Save Offer'}
                 </button>
 
                 <button
                   type="button"
                   className="cancel-button"
                   onClick={closeForm}
+                  disabled={saving}
                 >
                   Cancel
                 </button>

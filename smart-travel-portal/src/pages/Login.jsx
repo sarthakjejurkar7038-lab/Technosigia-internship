@@ -6,7 +6,7 @@ function Login() {
   return (
     <div className="login-selection-page">
       <div className="login-selection-card">
-        <h1>Welcome to WanderLust</h1>
+        <h1>Welcome to Pravasio</h1>
         <p>Please select your login type</p>
 
         <div className="login-options">

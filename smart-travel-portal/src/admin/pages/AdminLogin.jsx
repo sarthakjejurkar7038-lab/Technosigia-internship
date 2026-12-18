@@ -1,25 +1,46 @@
 
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import apiRequest from '../../services/api'
 import '../../styles/admin-login.css'
 
 function AdminLogin() {
   const navigate = useNavigate()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault()
+    setError('')
+    setLoading(true)
 
-    if (
-      email === 'admin@gmail.com' &&
-      password === 'admin123'
-    ) {
+    try {
+      const data = await apiRequest('/accounts/login/', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: email.trim(),
+          password
+        })
+      })
+
+      if (!data.user?.is_staff) {
+        setError('Access denied. Admin account required.')
+        setLoading(false)
+        return
+      }
+
+      localStorage.setItem('adminToken', data.token)
       localStorage.setItem('adminLogin', 'true')
+      localStorage.setItem('adminUser', JSON.stringify(data.user))
+
       navigate('/admin')
-    } else {
-      setError('Invalid email or password.')
+    } catch (err) {
+      setError(err.message || 'Invalid admin credentials.')
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -34,7 +55,7 @@ function AdminLogin() {
 
         <h1>Admin Portal</h1>
         <p className="admin-login-subtitle">
-          Sign in to manage your WanderLust platform
+          Sign in to manage your Pravasio platform
         </p>
 
         <div className="admin-login-divider"></div>
@@ -60,7 +81,9 @@ function AdminLogin() {
             required
           />
 
-          <button type="submit">Sign In to Dashboard</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Signing in...' : 'Sign In to Dashboard'}
+          </button>
         </form>
 
         <div className="admin-login-footer">

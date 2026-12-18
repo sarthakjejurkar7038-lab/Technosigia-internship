@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react'
 import '../admin.css'
 
 const defaultSettings = {
-  siteName: 'Smart Travel & Tourism',
+  siteName: 'Pravasio',
   adminName: 'Admin',
-  email: 'admin@example.com',
+  email: 'admin@gmail.com',
   notifications: true,
   maintenance: false
 }
@@ -14,6 +14,7 @@ function AdminSettings() {
   const [settings, setSettings] = useState(() => {
     try {
       const saved = localStorage.getItem('adminSettings')
+
       return saved
         ? { ...defaultSettings, ...JSON.parse(saved) }
         : defaultSettings
@@ -46,7 +47,13 @@ function AdminSettings() {
   const handleSave = (e) => {
     e.preventDefault()
 
-    localStorage.setItem('adminSettings', JSON.stringify(settings))
+    localStorage.setItem(
+      'adminSettings',
+      JSON.stringify(settings)
+    )
+
+    window.dispatchEvent(new Event('adminSettingsUpdated'))
+
     setSavedMessage('Settings saved successfully!')
   }
 
@@ -56,22 +63,29 @@ function AdminSettings() {
       <div className="manage-header">
         <div>
           <h2>Admin Settings</h2>
-          <p>Manage your website information and admin preferences.</p>
+          <p>
+            Manage your Pravasio website information
+            and admin preferences.
+          </p>
         </div>
       </div>
 
       <form className="settings-form" onSubmit={handleSave}>
 
         <div className="settings-section">
+
           <div className="settings-section-heading">
             <h3>General Settings</h3>
-            <p>Update your website and administrator information.</p>
+            <p>
+              Update your website and administrator information.
+            </p>
           </div>
 
           <div className="settings-fields">
 
             <div className="settings-field">
               <label htmlFor="siteName">Website Name</label>
+
               <input
                 id="siteName"
                 name="siteName"
@@ -84,6 +98,7 @@ function AdminSettings() {
 
             <div className="settings-field">
               <label htmlFor="adminName">Admin Name</label>
+
               <input
                 id="adminName"
                 name="adminName"
@@ -96,6 +111,7 @@ function AdminSettings() {
 
             <div className="settings-field full-width">
               <label htmlFor="email">Admin Email</label>
+
               <input
                 id="email"
                 type="email"
@@ -111,9 +127,12 @@ function AdminSettings() {
         </div>
 
         <div className="settings-section">
+
           <div className="settings-section-heading">
             <h3>Preferences</h3>
-            <p>Control your website notification and maintenance preferences.</p>
+            <p>
+              Manage your admin notification and website preferences.
+            </p>
           </div>
 
           <div className="settings-options">
@@ -121,7 +140,9 @@ function AdminSettings() {
             <label className="settings-option">
               <span>
                 <strong>Enable Notifications</strong>
-                <small>Receive admin panel notifications.</small>
+                <small>
+                  Receive admin panel notifications.
+                </small>
               </span>
 
               <input
@@ -135,7 +156,10 @@ function AdminSettings() {
             <label className="settings-option">
               <span>
                 <strong>Maintenance Mode</strong>
-                <small>Save this preference for maintenance planning.</small>
+                <small>
+                  Temporarily disable public website access
+                  while keeping the Admin Panel available.
+                </small>
               </span>
 
               <input
@@ -150,6 +174,7 @@ function AdminSettings() {
         </div>
 
         <div className="settings-footer">
+
           <button type="submit" className="add-button">
             Save Settings
           </button>
@@ -159,6 +184,7 @@ function AdminSettings() {
               {savedMessage}
             </span>
           )}
+
         </div>
 
       </form>

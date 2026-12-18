@@ -32,7 +32,7 @@ function About() {
   return (
     <>
       <PageHeader
-        title="About WanderLust"
+        title="About Pravasio"
         subtitle="Making travel planning simple, clear and enjoyable"
       />
 
@@ -40,8 +40,8 @@ function About() {
         <div className="container about-intro">
           <h2>Our Story</h2>
           <p>
-            WanderLust started with a simple idea: planning a trip should be
-            as exciting as the trip itself. We bring destinations, tour
+            Pravasio started with a simple idea: planning a trip should be
+as exciting as the trip itself. We bring destinations, tour
             packages and travel inquiries together in one clean, easy place.
           </p>
           <p>

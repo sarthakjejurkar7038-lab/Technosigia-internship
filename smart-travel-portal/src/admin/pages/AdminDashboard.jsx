@@ -12,30 +12,6 @@ const defaultCategories = [
   { id: 3, name: 'Nature' }
 ]
 
-const defaultUsers = [
-  {
-    id: 1,
-    name: 'Rahul Sharma',
-    email: 'rahul@gmail.com',
-    registered: '2026-01-10',
-    active: true
-  },
-  {
-    id: 2,
-    name: 'Priya Patil',
-    email: 'priya@gmail.com',
-    registered: '2026-02-15',
-    active: true
-  },
-  {
-    id: 3,
-    name: 'Amit Verma',
-    email: 'amit@gmail.com',
-    registered: '2026-03-20',
-    active: false
-  }
-]
-
 const defaultOffers = [
   {
     id: 1,
@@ -97,9 +73,26 @@ function AdminDashboard() {
       getStoredData('adminCategories', defaultCategories)
     )
 
-    setAllUsers(
-      getStoredData('adminUsers', defaultUsers)
-    )
+    // LOAD ACTUAL REGISTERED USERS
+    const registeredUsers = getStoredData('wanderlustUsers', [])
+    const adminStatuses = getStoredData('adminUsers', [])
+
+    const updatedUsers = registeredUsers.map((user, index) => {
+      const savedStatus = adminStatuses.find(
+        item =>
+          item.email?.toLowerCase() === user.email?.toLowerCase()
+      )
+
+      return {
+        id: user.email || index,
+        name: user.name || 'N/A',
+        email: user.email || 'N/A',
+        registered: user.registered || user.createdAt || 'N/A',
+        active: savedStatus ? savedStatus.active !== false : true
+      }
+    })
+
+    setAllUsers(updatedUsers)
 
     setAllOffers(
       getStoredData('adminOffers', defaultOffers)
@@ -114,9 +107,11 @@ function AdminDashboard() {
     }
 
     window.addEventListener('storage', handleStorageChange)
+    window.addEventListener('userLoginChanged', handleStorageChange)
 
     return () => {
       window.removeEventListener('storage', handleStorageChange)
+      window.removeEventListener('userLoginChanged', handleStorageChange)
     }
   }, [])
 
@@ -215,7 +210,7 @@ function AdminDashboard() {
         <div className="welcome-icon">✈️</div>
       </div>
 
-      {/* Dashboard Summary Cards */}
+      {/* DASHBOARD SUMMARY CARDS */}
       <div className="dashboard-stats">
         {dashboardStats.map((stat, index) => (
           <div className="stat-card" key={index}>
@@ -233,7 +228,7 @@ function AdminDashboard() {
         ))}
       </div>
 
-      {/* Destinations and Packages Overview */}
+      {/* DESTINATIONS AND PACKAGES */}
       <div className="dashboard-overview-grid">
 
         <div className="dashboard-info-card">
@@ -285,28 +280,32 @@ function AdminDashboard() {
 
       </div>
 
-      {/* Users and Offers Overview */}
+      {/* USERS AND OFFERS */}
       <div className="dashboard-overview-grid">
 
         <div className="dashboard-info-card">
           <h3>Recent Registered Users</h3>
           <p>Recently registered users</p>
 
-          {allUsers.slice(-5).reverse().map(user => (
-            <div className="overview-row" key={user.id}>
-              <span>
-                {user.name}
-                <br />
-                <small>{user.email}</small>
-              </span>
+          {allUsers.length > 0 ? (
+            allUsers.slice(-5).reverse().map(user => (
+              <div className="overview-row" key={user.id}>
+                <span>
+                  {user.name}
+                  <br />
+                  <small>{user.email}</small>
+                </span>
 
-              <strong className={
-                user.active ? 'status-active' : 'status-inactive'
-              }>
-                {user.active ? 'Active' : 'Inactive'}
-              </strong>
-            </div>
-          ))}
+                <strong className={
+                  user.active ? 'status-active' : 'status-inactive'
+                }>
+                  {user.active ? 'Active' : 'Inactive'}
+                </strong>
+              </div>
+            ))
+          ) : (
+            <p>No registered users available.</p>
+          )}
 
           <button
             className="add-button"
@@ -354,7 +353,7 @@ function AdminDashboard() {
 
       </div>
 
-      {/* Dashboard Charts */}
+      {/* DASHBOARD CHARTS */}
       <div className="dashboard-overview-grid">
 
         <div className="dashboard-info-card">
@@ -405,7 +404,7 @@ function AdminDashboard() {
 
       </div>
 
-      {/* Quick Overview and Recent Activities */}
+      {/* QUICK OVERVIEW AND RECENT ACTIVITIES */}
       <div className="dashboard-bottom">
 
         <div className="dashboard-info-card">

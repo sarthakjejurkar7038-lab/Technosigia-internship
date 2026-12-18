@@ -19,15 +19,15 @@ function Contact() {
             <ul>
               <li>
                 <strong>Email</strong>
-                <span>info@wanderlust.com</span>
+                <span>info@pravasio.com</span>
               </li>
               <li>
                 <strong>Phone</strong>
-                <span>+91 98765 43210</span>
+                <span>Coming Soon</span>
               </li>
               <li>
                 <strong>Address</strong>
-                <span>123 Travel Street, India</span>
+                <span>Coming Soon</span>
               </li>
               <li>
                 <strong>Office Hours</strong>

@@ -2,61 +2,102 @@
 import { useEffect, useState } from 'react'
 import { useActivity } from '../context/ActivityContext'
 
-const defaultUsers = [
-  {
-    id: 1,
-    name: 'Rahul Sharma',
-    email: 'rahul@gmail.com',
-    registered: '2026-01-10',
-    active: true
-  },
-  {
-    id: 2,
-    name: 'Priya Patil',
-    email: 'priya@gmail.com',
-    registered: '2026-02-15',
-    active: true
-  },
-  {
-    id: 3,
-    name: 'Amit Verma',
-    email: 'amit@gmail.com',
-    registered: '2026-03-20',
-    active: false
+function getStoredUsers() {
+  try {
+    const users = JSON.parse(
+      localStorage.getItem('wanderlustUsers') || '[]'
+    )
+
+    return Array.isArray(users) ? users : []
+  } catch {
+    return []
   }
-]
+}
+
+function getAdminStatuses() {
+  try {
+    const users = JSON.parse(
+      localStorage.getItem('adminUsers') || '[]'
+    )
+
+    return Array.isArray(users) ? users : []
+  } catch {
+    return []
+  }
+}
 
 function ManageUsers() {
   const { addActivity } = useActivity()
 
-  const [users, setUsers] = useState(() => {
-    try {
-      const saved = localStorage.getItem('adminUsers')
-      return saved ? JSON.parse(saved) : defaultUsers
-    } catch {
-      return defaultUsers
-    }
-  })
-
+  const [users, setUsers] = useState([])
   const [search, setSearch] = useState('')
 
-  useEffect(() => {
-    localStorage.setItem('adminUsers', JSON.stringify(users))
-  }, [users])
+  const loadUsers = () => {
+    const registeredUsers = getStoredUsers()
+    const adminStatuses = getAdminStatuses()
 
-  const toggleStatus = (id) => {
-    const selectedUser = users.find(user => user.id === id)
+    const updatedUsers = registeredUsers.map((user, index) => {
+      const savedStatus = adminStatuses.find(
+        item =>
+          item.email?.toLowerCase() === user.email?.toLowerCase()
+      )
+
+      return {
+        id: user.email || index,
+        name: user.name || 'N/A',
+        email: user.email || 'N/A',
+        registered: user.registered || user.createdAt || 'N/A',
+        active: savedStatus ? savedStatus.active !== false : true
+      }
+    })
+
+    setUsers(updatedUsers)
+  }
+
+  useEffect(() => {
+    loadUsers()
+
+    window.addEventListener('storage', loadUsers)
+    window.addEventListener('userLoginChanged', loadUsers)
+
+    return () => {
+      window.removeEventListener('storage', loadUsers)
+      window.removeEventListener('userLoginChanged', loadUsers)
+    }
+  }, [])
+
+  const toggleStatus = (email) => {
+    const selectedUser = users.find(
+      user => user.email === email
+    )
 
     if (!selectedUser) return
 
     const newStatus = !selectedUser.active
 
-    setUsers(prev =>
-      prev.map(user =>
-        user.id === id
-          ? { ...user, active: newStatus }
-          : user
-      )
+    const updatedUsers = users.map(user =>
+      user.email === email
+        ? { ...user, active: newStatus }
+        : user
+    )
+
+    setUsers(updatedUsers)
+
+    const savedStatuses = getAdminStatuses()
+
+    const updatedStatuses = savedStatuses.filter(
+      user =>
+        user.email?.toLowerCase() !== email.toLowerCase()
+    )
+
+    updatedStatuses.push({
+      email,
+      active: newStatus
+    })
+
+    localStorage.setItem(
+      'adminUsers',
+      JSON.stringify(updatedStatuses)
     )
 
     addActivity(
@@ -67,7 +108,7 @@ function ManageUsers() {
   const filteredUsers = users.filter(user =>
     `${user.name} ${user.email}`
       .toLowerCase()
-      .includes(search.toLowerCase())
+      .includes(search.toLowerCase().trim())
   )
 
   return (
@@ -95,6 +136,7 @@ function ManageUsers() {
 
       <div className="manage-table-wrapper">
         <table className="manage-table">
+
           <thead>
             <tr>
               <th>User Name</th>
@@ -106,39 +148,55 @@ function ManageUsers() {
           </thead>
 
           <tbody>
-            {filteredUsers.map(user => (
-              <tr key={user.id}>
-                <td><strong>{user.name}</strong></td>
-                <td>{user.email}</td>
-                <td>{user.registered}</td>
+            {filteredUsers.length > 0 ? (
+              filteredUsers.map(user => (
+                <tr key={user.id}>
+                  <td>
+                    <strong>{user.name}</strong>
+                  </td>
 
-                <td>
-                  <span className={
-                    user.active ? 'status-active' : 'status-inactive'
-                  }>
-                    {user.active ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
+                  <td>{user.email}</td>
 
-                <td>
-                  <button
-                    className={
-                      user.active ? 'delete-button' : 'edit-button'
-                    }
-                    onClick={() => toggleStatus(user.id)}
-                  >
-                    {user.active ? 'Deactivate' : 'Activate'}
-                  </button>
-                </td>
-              </tr>
-            ))}
+                  <td>{user.registered}</td>
 
-            {filteredUsers.length === 0 && (
+                  <td>
+                    <span
+                      className={
+                        user.active
+                          ? 'status-active'
+                          : 'status-inactive'
+                      }
+                    >
+                      {user.active ? 'Active' : 'Inactive'}
+                    </span>
+                  </td>
+
+                  <td>
+                    <button
+                      type="button"
+                      className={
+                        user.active
+                          ? 'delete-button'
+                          : 'edit-button'
+                      }
+                      onClick={() => toggleStatus(user.email)}
+                    >
+                      {user.active ? 'Deactivate' : 'Activate'}
+                    </button>
+                  </td>
+                </tr>
+              ))
+            ) : (
               <tr>
-                <td colSpan="5">No users found.</td>
+                <td colSpan="5">
+                  {users.length === 0
+                    ? 'No registered users available.'
+                    : 'No users found.'}
+                </td>
               </tr>
             )}
           </tbody>
+
         </table>
       </div>
 

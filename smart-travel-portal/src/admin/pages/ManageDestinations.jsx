@@ -1,116 +1,158 @@
 
 import { useEffect, useState } from 'react'
-import destinationsData from '../../data/destinations.json'
+import apiRequest from '../../services/api'
 import { useActivity } from '../context/ActivityContext'
 
 function ManageDestinations() {
   const { addActivity } = useActivity()
 
-  const [destinations, setDestinations] = useState(() => {
-    try {
-      const saved = localStorage.getItem('adminDestinations')
-      return saved ? JSON.parse(saved) : destinationsData
-    } catch {
-      return destinationsData
-    }
-  })
-
+  const [destinations, setDestinations] = useState([])
   const [search, setSearch] = useState('')
   const [showForm, setShowForm] = useState(false)
   const [editId, setEditId] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
-  const [formData, setFormData] = useState({
+  const initialForm = {
     name: '',
     location: '',
     category: '',
     region: '',
-    price: ''
-  })
+    price: '',
+    image: ''
+  }
+
+  const [formData, setFormData] = useState(initialForm)
+
+  // Fetch destinations from Django API
+  const fetchDestinations = async () => {
+    try {
+      setLoading(true)
+      setError('')
+
+      const data = await apiRequest('/destinations/', {
+        isAdmin: true
+      })
+
+      setDestinations(Array.isArray(data) ? data : data.results || [])
+    } catch (err) {
+      setError(err.message || 'Failed to load destinations.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   useEffect(() => {
-    localStorage.setItem(
-      'adminDestinations',
-      JSON.stringify(destinations)
-    )
-  }, [destinations])
+    fetchDestinations()
+  }, [])
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData(prev => ({
+      ...prev,
       [e.target.name]: e.target.value
-    })
+    }))
   }
 
   const closeForm = () => {
     setShowForm(false)
     setEditId(null)
-    setFormData({
-      name: '',
-      location: '',
-      category: '',
-      region: '',
-      price: ''
-    })
+    setFormData(initialForm)
+    setError('')
   }
 
-  const handleSubmit = (e) => {
+  // Add or Update destination
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (editId !== null) {
-      setDestinations(prev =>
-        prev.map(item =>
-          item.id === editId
-            ? { ...item, ...formData, price: Number(formData.price) }
-            : item
-        )
-      )
+    try {
+      setSaving(true)
+      setError('')
 
-      addActivity(`Destination updated: ${formData.name}`)
-    } else {
-      const newDestination = {
-        id: Date.now(),
-        ...formData,
-        price: Number(formData.price),
+      const payload = {
+        name: formData.name.trim(),
+        country: formData.location.trim(),
+        state: formData.region.trim(),
         description: 'Explore this beautiful destination.',
-        image: '',
-        color: '#3867e8'
+        image: formData.image.trim(),
+        average_budget: formData.price
+          ? Number(formData.price)
+          : null,
+        is_featured: false,
+        is_active: true
       }
 
-      setDestinations(prev => [...prev, newDestination])
-      addActivity(`New destination added: ${formData.name}`)
-    }
+      if (editId !== null) {
+        await apiRequest(`/destinations/${editId}/`, {
+          method: 'PATCH',
+          isAdmin: true,
+          body: JSON.stringify(payload)
+        })
 
-    closeForm()
+        addActivity(`Destination updated: ${formData.name}`)
+      } else {
+        await apiRequest('/destinations/', {
+          method: 'POST',
+          isAdmin: true,
+          body: JSON.stringify(payload)
+        })
+
+        addActivity(`New destination added: ${formData.name}`)
+      }
+
+      await fetchDestinations()
+      closeForm()
+
+    } catch (err) {
+      setError(err.message || 'Unable to save destination.')
+    } finally {
+      setSaving(false)
+    }
   }
 
+  // Edit destination
   const handleEdit = (destination) => {
     setEditId(destination.id)
 
     setFormData({
-      name: destination.name,
-      location: destination.location,
-      category: destination.category,
-      region: destination.region,
-      price: String(destination.price)
+      name: destination.name || '',
+      location: destination.country || '',
+      category: '',
+      region: destination.state || '',
+      price: destination.average_budget ?? '',
+      image: destination.image || ''
     })
 
     setShowForm(true)
+    setError('')
   }
 
-  const handleDelete = (id) => {
+  // Delete destination
+  const handleDelete = async (id) => {
     const destination = destinations.find(item => item.id === id)
 
-    if (window.confirm('Are you sure you want to delete this destination?')) {
-      setDestinations(prev =>
-        prev.filter(item => item.id !== id)
-      )
+    if (!window.confirm('Are you sure you want to delete this destination?')) {
+      return
+    }
 
-      addActivity(`Destination deleted: ${destination.name}`)
+    try {
+      setError('')
+
+      await apiRequest(`/destinations/${id}/`, {
+        method: 'DELETE',
+        isAdmin: true
+      })
+
+      addActivity(`Destination deleted: ${destination?.name}`)
+      await fetchDestinations()
+
+    } catch (err) {
+      setError(err.message || 'Unable to delete destination.')
     }
   }
 
   const filteredDestinations = destinations.filter(item =>
-    `${item.name} ${item.category} ${item.location}`
+    `${item.name} ${item.country} ${item.state}`
       .toLowerCase()
       .includes(search.toLowerCase())
   )
@@ -126,7 +168,12 @@ function ManageDestinations() {
 
         <button
           className="add-button"
-          onClick={() => setShowForm(true)}
+          onClick={() => {
+            setEditId(null)
+            setFormData(initialForm)
+            setError('')
+            setShowForm(true)
+          }}
         >
           + Add Destination
         </button>
@@ -145,6 +192,10 @@ function ManageDestinations() {
         </span>
       </div>
 
+      {error && (
+        <p className="error-message">{error}</p>
+      )}
+
       <div className="manage-table-wrapper">
         <table className="manage-table">
           <thead>
@@ -159,36 +210,42 @@ function ManageDestinations() {
           </thead>
 
           <tbody>
-            {filteredDestinations.map(item => (
-              <tr key={item.id}>
-                <td><strong>{item.name}</strong></td>
-                <td>{item.location}</td>
-                <td>{item.category}</td>
-                <td>{item.region}</td>
-                <td>
-                  ₹{Number(item.price).toLocaleString('en-IN')}
-                </td>
-                <td>
-                  <div className="table-actions">
-                    <button
-                      className="edit-button"
-                      onClick={() => handleEdit(item)}
-                    >
-                      Edit
-                    </button>
-
-                    <button
-                      className="delete-button"
-                      onClick={() => handleDelete(item.id)}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
+            {loading ? (
+              <tr>
+                <td colSpan="6">Loading destinations...</td>
               </tr>
-            ))}
+            ) : filteredDestinations.length > 0 ? (
+              filteredDestinations.map(item => (
+                <tr key={item.id}>
+                  <td><strong>{item.name}</strong></td>
+                  <td>{item.country}</td>
+                  <td>—</td>
+                  <td>{item.state || '—'}</td>
+                  <td>
+                    {item.average_budget != null
+                      ? `₹${Number(item.average_budget).toLocaleString('en-IN')}`
+                      : '—'}
+                  </td>
+                  <td>
+                    <div className="table-actions">
+                      <button
+                        className="edit-button"
+                        onClick={() => handleEdit(item)}
+                      >
+                        Edit
+                      </button>
 
-            {filteredDestinations.length === 0 && (
+                      <button
+                        className="delete-button"
+                        onClick={() => handleDelete(item.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
               <tr>
                 <td colSpan="6">No destinations found.</td>
               </tr>
@@ -200,8 +257,11 @@ function ManageDestinations() {
       {showForm && (
         <div className="form-overlay">
           <div className="destination-form-card">
+
             <h3>
-              {editId !== null ? 'Edit Destination' : 'Add New Destination'}
+              {editId !== null
+                ? 'Edit Destination'
+                : 'Add New Destination'}
             </h3>
 
             <form onSubmit={handleSubmit}>
@@ -215,7 +275,7 @@ function ManageDestinations() {
 
               <input
                 name="location"
-                placeholder="Location"
+                placeholder="Country"
                 value={formData.location}
                 onChange={handleChange}
                 required
@@ -223,39 +283,53 @@ function ManageDestinations() {
 
               <input
                 name="category"
-                placeholder="Category"
+                placeholder="Category (not saved yet)"
                 value={formData.category}
                 onChange={handleChange}
-                required
               />
 
               <input
                 name="region"
-                placeholder="Region"
+                placeholder="State / Region"
                 value={formData.region}
                 onChange={handleChange}
-                required
               />
 
               <input
                 name="price"
                 type="number"
                 min="0"
-                placeholder="Price"
+                placeholder="Average Budget"
                 value={formData.price}
                 onChange={handleChange}
-                required
+              />
+
+              <input
+                name="image"
+                type="url"
+                placeholder="Destination Image URL"
+                value={formData.image}
+                onChange={handleChange}
               />
 
               <div className="form-buttons">
-                <button type="submit" className="add-button">
-                  {editId !== null ? 'Update Destination' : 'Save Destination'}
+                <button
+                  type="submit"
+                  className="add-button"
+                  disabled={saving}
+                >
+                  {saving
+                    ? 'Saving...'
+                    : editId !== null
+                      ? 'Update Destination'
+                      : 'Save Destination'}
                 </button>
 
                 <button
                   type="button"
                   className="cancel-button"
                   onClick={closeForm}
+                  disabled={saving}
                 >
                   Cancel
                 </button>
