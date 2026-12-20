@@ -64,3 +64,9 @@ media/
 # Node
 node_modules/
 dist/
+
+# Android signing files
+*.keystore
+*.jks
+key.properties
+local.properties
